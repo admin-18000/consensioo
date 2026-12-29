@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Consensioo">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logo.png">
 <title>Consensioo — Orientation & Reconversion</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" onerror="window.CHART_FAILED=true"></script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -14,10 +16,10 @@
 :root {
   --bg:#fafbff; --bg-elevated:#fff; --bg-subtle:#f3f5fc; --bg-muted:#e8ebf7;
   --border:#e2e6f3; --border-strong:#c9d0e5;
-  --text:#0a0e27; --text-soft:#4a5169; --text-muted:#7b82a0; --text-faint:#a8aec8;
+  --text:#0a0e27; --text-soft:#4a5169; --text-muted:#5f6786; --text-faint:#737b99;
   --primary:#4f46e5; --primary-hover:#4338ca; --primary-soft:#eef2ff; --primary-glow:rgba(79,70,229,.18);
   --accent:#f59e0b; --accent-soft:#fef3c7;
-  --success:#059669; --success-soft:#ecfdf5; --warn:#d97706; --warn-soft:#fffbeb;
+  --success:#059669; --success-soft:#ecfdf5; --warn:#b45309; --warn-soft:#fffbeb;
   --danger:#dc2626; --danger-soft:#fef2f2; --info:#0284c7; --info-soft:#f0f9ff;
   --r-R:#059669; --r-I:#0284c7; --r-A:#9333ea; --r-S:#ea580c; --r-E:#dc2626; --r-C:#475569;
   --font:'Inter',system-ui,-apple-system,sans-serif;
@@ -34,7 +36,7 @@
   :root:not([data-theme="light"]) {
     --bg:#0a0e27; --bg-elevated:#141830; --bg-subtle:#1a1f3a; --bg-muted:#242a47;
     --border:#2a3151; --border-strong:#3a4267;
-    --text:#f4f6fc; --text-soft:#c9d0e5; --text-muted:#8892b0; --text-faint:#5a6388;
+    --text:#f4f6fc; --text-soft:#c9d0e5; --text-muted:#9aa4c2; --text-faint:#8892b0; --primary:#6d6af6; --primary-hover:#5b57ee; --warn:#fbbf24; --success:#34d399; --danger:#f87171; --info:#38bdf8; --r-R:#34d399; --r-I:#38bdf8; --r-A:#c084fc; --r-S:#fb923c; --r-E:#f87171; --r-C:#cbd5e1;
     --primary-soft:rgba(79,70,229,.12); --accent-soft:rgba(245,158,11,.12);
     --success-soft:rgba(5,150,105,.1); --warn-soft:rgba(217,119,6,.1);
     --danger-soft:rgba(220,38,38,.1); --info-soft:rgba(2,132,199,.1);
@@ -43,7 +45,7 @@
 :root[data-theme="dark"] {
   --bg:#0a0e27; --bg-elevated:#141830; --bg-subtle:#1a1f3a; --bg-muted:#242a47;
   --border:#2a3151; --border-strong:#3a4267;
-  --text:#f4f6fc; --text-soft:#c9d0e5; --text-muted:#8892b0; --text-faint:#5a6388;
+  --text:#f4f6fc; --text-soft:#c9d0e5; --text-muted:#9aa4c2; --text-faint:#8892b0; --primary:#6d6af6; --primary-hover:#5b57ee; --warn:#fbbf24; --success:#34d399; --danger:#f87171; --info:#38bdf8; --r-R:#34d399; --r-I:#38bdf8; --r-A:#c084fc; --r-S:#fb923c; --r-E:#f87171; --r-C:#cbd5e1;
   --primary-soft:rgba(79,70,229,.12); --accent-soft:rgba(245,158,11,.12);
   --success-soft:rgba(5,150,105,.1); --warn-soft:rgba(217,119,6,.1);
   --danger-soft:rgba(220,38,38,.1); --info-soft:rgba(2,132,199,.1);
@@ -63,7 +65,7 @@ input,select,textarea{font-family:inherit}
 .brand-name{font-weight:800;font-size:17px;letter-spacing:-.4px;color:var(--text);line-height:1}
 .brand-tag{font-size:10px;color:var(--text-muted);letter-spacing:.3px}
 .header-actions{display:flex;align-items:center;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:linear-gradient(135deg,var(--primary) 0%,#7c3aed 100%);color:#fff;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:20px;box-shadow:0 2px 8px rgba(79,70,229,.3)}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:linear-gradient(135deg,var(--primary) 0%,#7c3aed 100%);color:#fff;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:20px;box-shadow:0 2px 8px rgba(79,70,229,.3)}
 .chip-dot{width:6px;height:6px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px #fbbf24;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
 .theme-toggle{width:32px;height:32px;border-radius:8px;background:var(--bg-subtle);color:var(--text-soft);display:flex;align-items:center;justify-content:center;transition:all var(--t-fast)}
@@ -156,7 +158,7 @@ input,select,textarea{font-family:inherit}
 .q-section-title{font-size:13px;font-weight:700;color:var(--text);margin:20px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
 .q-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);transition:background var(--t-fast)}
 .q-row:last-child{border-bottom:none}
-.q-row.answered{opacity:.55}
+.q-row.answered{opacity:.75}
 .q-row.answered:hover{opacity:1}
 .q-num{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);width:22px;flex-shrink:0}
 .q-text{flex:1;font-size:13.5px;line-height:1.4;color:var(--text)}
@@ -169,7 +171,9 @@ input,select,textarea{font-family:inherit}
 .q-dom.C{background:rgba(71,85,105,.1);color:var(--r-C)}
 .likert{display:flex;gap:4px;flex-shrink:0}
 .likert label{display:block;cursor:pointer}
-.likert input{display:none}
+.likert label{position:relative}
+.likert input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.likert input:focus-visible+span,.step:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .likert span{width:28px;height:28px;border-radius:7px;background:var(--bg-subtle);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--text-muted);transition:all var(--t-fast)}
 .likert label:hover span{background:var(--primary-soft);color:var(--primary);border-color:var(--primary);transform:scale(1.05)}
 .likert input:checked+span{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 8px var(--primary-glow)}
@@ -215,11 +219,11 @@ input,select,textarea{font-family:inherit}
 .riasec-level.fort{color:var(--success)}.riasec-level.moyen{color:var(--warn)}.riasec-level.faible{color:var(--text-muted)}
 .chart-wrap{position:relative;height:260px;margin-top:12px}
 
-.rec-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.rec-top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .rec-card{padding:14px 16px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--r-md);position:relative;overflow:hidden}
 .rec-card.featured{background:linear-gradient(135deg,var(--primary-soft) 0%,transparent 100%);border-color:var(--primary)}
 .rec-label{font-size:10px;font-weight:700;color:var(--primary);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
-.rec-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.rec-title{padding-right:44px;font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
 .rec-meta{font-size:11px;color:var(--text-muted)}
 .rec-score{position:absolute;top:12px;right:12px;font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--primary)}
 
@@ -234,7 +238,7 @@ input,select,textarea{font-family:inherit}
 .rank-badge.silver{background:rgba(100,116,139,.18);color:#475569}
 .rank-badge.bronze{background:rgba(180,83,9,.18);color:#92400e}
 .score-bar{background:var(--bg-muted);border-radius:3px;height:5px;width:60px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
-.score-fill{height:100%;background:var(--primary);border-radius:3px;transition:width 400ms}
+.score-fill{display:block;height:100%;background:var(--primary);border-radius:3px;transition:width 400ms}
 .ia-badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:10.5px;font-weight:600}
 .ia-badge.faible{background:var(--success-soft);color:var(--success)}
 .ia-badge.moyen{background:var(--warn-soft);color:var(--warn)}
@@ -279,17 +283,18 @@ input,select,textarea{font-family:inherit}
 .wa-float-ico{font-size:18px}
 .wa-float-txt{line-height:1.2}
 .wa-float-txt small{display:block;font-size:10px;opacity:.9;font-weight:400}
+@media (max-width:1400px){.wa-float{padding:14px;right:20px}.wa-float-txt{display:none}}
 @media (max-width:480px){.wa-float{bottom:16px;right:16px;padding:10px 14px}.wa-float-txt{display:none}}
 
-.restore-banner{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,var(--primary) 0%,#7c3aed 100%);color:#fff;padding:10px 20px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:12.5px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);transform:translateY(-100%);transition:transform var(--t-slow)}
-.restore-banner.show{transform:translateY(0)}
+.restore-banner{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,var(--primary) 0%,#7c3aed 100%);color:#fff;padding:10px 20px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:12.5px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);transform:translateY(-100%);visibility:hidden;transition:transform var(--t-slow),visibility var(--t-slow)}
+.restore-banner.show{visibility:visible;transform:translateY(0)}
 .restore-banner button{padding:5px 14px;border-radius:6px;font-size:11px;font-weight:700}
 .restore-banner .rb-ok{background:rgba(255,255,255,.95);color:var(--primary)}
 .restore-banner .rb-clear{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)}
 .restore-banner .rb-close{background:none;color:rgba(255,255,255,.7);font-size:16px}
 
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:var(--r-sm);font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);z-index:2000;transition:transform var(--t-med);pointer-events:none}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:var(--r-sm);font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);z-index:2000;opacity:0;transition:transform var(--t-med),opacity var(--t-med);pointer-events:none;text-align:center;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media (max-width:700px){
   .mode-grid,.field-grid,.depth-grid,.price-grid,.rec-top{grid-template-columns:1fr !important}
@@ -304,19 +309,43 @@ input,select,textarea{font-family:inherit}
   .step{padding:12px 8px;font-size:11px}
   .step span.step-name{display:none}
   .step.active span.step-name{display:inline}
-  .q-row{gap:8px;flex-wrap:wrap}
-  .likert span{width:26px;height:26px;font-size:11px}
-  .data-table{font-size:11.5px;min-width:500px}
-  .data-table th,.data-table td{padding:8px 8px}
+  .brand-tag{display:none}
+  .page-wrap{padding-bottom:96px}
+  .q-row{gap:10px 8px;flex-wrap:wrap;padding:14px 0}
+  .q-text{font-size:15px;flex:1 1 0}
+  .likert{flex:1 0 100%;gap:8px}
+  .likert label{flex:1}
+  .likert span{width:100%;height:44px;font-size:15px}
+  .field input,.field select{font-size:16px}
+  .restore-banner{flex-wrap:wrap;gap:8px;text-align:center}
+  .disp-row{gap:12px}
+  .header-inner{gap:8px}
+  .chip{font-size:9px;letter-spacing:.3px;padding:5px 8px}
+  .table-wrap{border:none;overflow:visible}
+  .data-table,.data-table tbody{display:block;background:none}
+  .data-table thead{display:none}
+  .data-table tr{display:block;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;margin-bottom:10px}
+  .data-table tr:hover td{background:none}
+  .data-table td{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:5px 0;border:none;font-size:13px !important;text-align:right}
+  .data-table td::before{content:attr(data-label);font:600 11px var(--font);color:var(--text-muted);text-align:left;flex-shrink:0}
+  .data-table td[data-label="#"]{float:left;padding:0 10px 0 0}
+  .data-table td[data-label="#"]::before,.data-table td.principal::before{display:none}
+  .data-table td.principal{display:block;text-align:left;font-size:15px !important;padding:0 0 6px;overflow:hidden}
+  .score-bar{margin-left:auto}
   .results-name{font-size:20px}
   .tabs{padding:3px}
   .tab{padding:8px 10px;font-size:11.5px}
   .nav-bar{flex-direction:column-reverse;gap:8px;align-items:stretch}
   .btn{justify-content:center;width:100%}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+.why{font-size:10.5px;font-weight:400;color:var(--text-muted);margin-top:3px}
 @media print{
   .app-header,.stepper,.nav-bar,.wa-float,.restore-banner,.consultant-cta{display:none !important}
-  .page{display:block !important}
+  .page{display:none !important}
+  #page-4.active{display:block !important}
+  .page-wrap{padding:0;max-width:none;animation:none}
+  footer{margin-top:12px !important}
   .card,.results-header{break-inside:avoid;box-shadow:none;border:1px solid #ddd}
   .tab-panel{display:block !important}
   .tabs{display:none}
@@ -371,7 +400,7 @@ input,select,textarea{font-family:inherit}
 <div class="page active" id="page-0">
   <div class="page-wrap">
     <div class="hero">
-      <span class="hero-eyebrow">⭐ Accès Fondateur · Gratuit en mars</span>
+      <span class="hero-eyebrow">⭐ Accès Fondateur · Gratuit pour le moment</span>
       <h1 class="hero-title">Trouvez votre voie,<br><em>avec méthode.</em></h1>
       <p class="hero-sub">RIASEC · Valeurs · Compétences · Contraintes · Anti-biais IA.<br>Un bilan rigoureux pour éclairer vos choix d'orientation et de reconversion.</p>
     </div>
@@ -394,8 +423,8 @@ input,select,textarea{font-family:inherit}
       <div class="section-label">Profondeur du bilan</div>
       <div class="depth-grid">
         <button class="depth-card selected" id="dc-express" onclick="setDepth('express')">
-          <div class="depth-head"><span class="depth-name">⚡ Express</span><span class="depth-time">~3 min</span></div>
-          <div class="depth-desc">18 affirmations RIASEC essentielles + contraintes clés. Idéal pour une première exploration.</div>
+          <div class="depth-head"><span class="depth-name">⚡ Express</span><span class="depth-time">~5 min</span></div>
+          <div class="depth-desc">18 affirmations RIASEC, vos priorités et vos contraintes. Idéal pour une première exploration.</div>
         </button>
         <button class="depth-card" id="dc-full" onclick="setDepth('full')">
           <div class="depth-head"><span class="depth-name">🎯 Complet</span><span class="depth-time">~12 min</span></div>
@@ -408,18 +437,18 @@ input,select,textarea{font-family:inherit}
       <div class="card-title">Votre profil</div>
       <div class="card-subtitle">Ces informations personnalisent les recommandations. Rien n'est transmis à des tiers.</div>
       <div class="field-grid">
-        <div class="field"><label>Prénom</label><input type="text" id="pp" placeholder="Prénom"></div>
-        <div class="field"><label>Nom</label><input type="text" id="pnom" placeholder="Nom"></div>
-        <div class="field"><label>Âge</label><input type="number" id="pa" min="14" max="70" placeholder="Âge"></div>
+        <div class="field"><label for="pp">Prénom</label><input type="text" id="pp" placeholder="Prénom"></div>
+        <div class="field"><label for="pnom">Nom</label><input type="text" id="pnom" placeholder="Nom"></div>
+        <div class="field"><label for="pa">Âge</label><input type="number" id="pa" min="14" max="70" placeholder="Âge"></div>
         <div class="field"><label id="pnl">Niveau d'étude</label>
           <select id="pn"><option value="">— Choisir —</option><option>Seconde</option><option>Première</option><option>Terminale</option><option>Post-Bac (Bac+1/2)</option><option>Bac+3 / Licence</option><option>Bac+5 / Master</option><option>CAP / BEP</option><option>Bac Professionnel</option></select>
         </div>
-        <div class="field"><label>Situation actuelle</label>
+        <div class="field"><label for="ps">Situation actuelle</label>
           <select id="ps"><option value="">— Choisir —</option><option>Lycéen·ne</option><option>Étudiant·e</option><option>En emploi (CDI)</option><option>En emploi (CDD)</option><option>En recherche d'emploi</option><option>Indépendant·e</option><option>En reconversion</option></select>
         </div>
-        <div class="field" id="psef" style="display:none"><label>Secteur actuel</label><input type="text" id="pse" placeholder="Ex : Finance, IT, Santé…"></div>
-        <div class="field" id="pmef" style="display:none"><label>Métier actuel</label><input type="text" id="pme" placeholder="Ex : Comptable…"></div>
-        <div class="field"><label>Localisation</label><input type="text" id="pl" placeholder="Ex : Paris, Lyon…"></div>
+        <div class="field" id="psef" style="display:none"><label for="pse">Secteur actuel</label><input type="text" id="pse" placeholder="Ex : Finance, IT, Santé…"></div>
+        <div class="field" id="pmef" style="display:none"><label for="pme">Métier actuel</label><input type="text" id="pme" placeholder="Ex : Comptable…"></div>
+        <div class="field"><label for="pl">Localisation</label><input type="text" id="pl" placeholder="Ex : Paris, Lyon…"></div>
       </div>
 
       <details class="disclosure">
@@ -473,11 +502,11 @@ input,select,textarea{font-family:inherit}
         <div class="progress-top"><span class="progress-label">Progression</span><span class="progress-count" id="rp">0 / 36 répondus</span></div>
         <div class="progress-bar"><div class="progress-fill" id="rpf" style="width:0%"></div></div>
       </div>
+      <div id="rq" style="margin-top:16px"></div>
       <div class="live-radar" id="live-radar">
         <div class="live-radar-title">Votre profil provisoire</div>
-        <div style="position:relative;height:200px"><canvas id="mini-radar"></canvas></div>
+        <div id="mini-radar-wrap" style="position:relative;height:200px"><canvas id="mini-radar"></canvas></div>
       </div>
-      <div id="rq" style="margin-top:16px"></div>
     </div>
     <div class="nav-bar">
       <button class="btn btn-ghost" onclick="goStep(0)">← Retour</button>
@@ -532,7 +561,7 @@ input,select,textarea{font-family:inherit}
     </div>
     <div class="alert info" style="max-width:640px;margin:0 auto 24px">
       <span class="alert-ico">🎁</span>
-      <div><strong>Accès Fondateur gratuit jusqu'au 31 mars 2026</strong> — Vous bénéficiez de la version complète sans frais. L'offre payante ouvre en avril.</div>
+      <div><strong>Accès Fondateur gratuit pour le moment</strong> — Vous bénéficiez de la version complète sans frais.</div>
     </div>
     <div class="price-grid">
       <div class="price-card">
@@ -587,99 +616,135 @@ function escapeHTML(str){
 // ══ WEIGHTS ══════════════════════════════════════════════════════
 // Pondérations des scores finaux par mode. Modifier ici seulement.
 const WEIGHTS_METIER = {
-  orientation:  {riasec:0.30, competence:0.15, insertion:0.20, resistanceIA:0.20, valeurs:0.15},
-  reconversion: {riasec:0.35, competence:0.20, insertion:0.20, resistanceIA:0.15, valeurs:0.10}
+  orientation:  {riasec:0.40, competence:0.15, valeurs:0.20, insertion:0.15, resistanceIA:0.10},
+  reconversion: {riasec:0.40, competence:0.20, valeurs:0.15, insertion:0.15, resistanceIA:0.10}
 };
 const WEIGHTS_FORMATION = {
-  orientation:  {riasec:0.40, insertion:0.15, budget:0.15, selectivite:0.20, resistanceIA:0.10},
-  reconversion: {riasec:0.35, insertion:0.15, budget:0.20, duree:0.15,       resistanceIA:0.15}
+  orientation:  {riasec:0.55, contraintes:0.30, acces:0.15},
+  reconversion: {riasec:0.60, contraintes:0.40, acces:0}
 };
+const PART_METIER_CIBLE = 0.40; // une formation hérite de 40% du score du métier qu'elle prépare
 const MALUS_CAP = 0.60; // plancher garanti : un score ne descend jamais sous 40% de sa valeur brute
 const NEURO_WEIGHT = 0.10; // part du score réservée au matching neuro-atypique quand profil déclaré
 
+// Sources des métiers :
+//  ia      = centile d'exposition à l'IA générative (LIFT / HEC Paris, indice par code ROME, avril 2026)
+//  salaire = salaire net mensuel moyen en équivalent temps plein ; stable = part de CDI et fonctionnaires
+//            (Insee, base Tous salariés 2022, via LIFT). null = métier surtout indépendant.
+// Formations : acces = taux d'accès Parcoursup 2025 (ministère de l'Enseignement supérieur). Coûts indicatifs.
 const DB={
 orientation:{
   metiers:[
-    {code:"M1805",metier:"Développeur·se web",secteur:"Numérique / IT",riasec:"IRC",salaire:38000,taux_emploi:0.92,risque_ia:"Faible",score_ia:1,pct_auto:"45%"},
-    {code:"K1104",metier:"Médecin généraliste",secteur:"Santé",riasec:"ISC",salaire:80000,taux_emploi:0.98,risque_ia:"Faible",score_ia:1,pct_auto:"15%"},
-    {code:"K2107",metier:"Infirmier·ère",secteur:"Santé",riasec:"SRI",req:"S",salaire:28000,taux_emploi:0.96,risque_ia:"Faible",score_ia:1,pct_auto:"10%"},
-    {code:"G1201",metier:"Professeur·e des écoles",secteur:"Éducation",riasec:"SAC",salaire:28000,taux_emploi:0.90,risque_ia:"Faible",score_ia:1,pct_auto:"20%"},
-    {code:"D1503",metier:"Commercial·e",secteur:"Commerce",riasec:"ESC",salaire:35000,taux_emploi:0.82,risque_ia:"Moyen",score_ia:0.6,pct_auto:"50%"},
-    {code:"M1403",metier:"Responsable RH",secteur:"RH",riasec:"SEC",salaire:42000,taux_emploi:0.85,risque_ia:"Moyen",score_ia:0.7,pct_auto:"40%"},
-    {code:"F1106",metier:"Architecte",secteur:"Architecture",riasec:"AIR",salaire:48000,taux_emploi:0.80,risque_ia:"Moyen",score_ia:0.65,pct_auto:"35%"},
-    {code:"E1103",metier:"Journaliste",secteur:"Médias",riasec:"AES",salaire:30000,taux_emploi:0.72,risque_ia:"Fort",score_ia:0.3,pct_auto:"65%"},
-    {code:"M1402",metier:"Consultant·e en stratégie",secteur:"Conseil",riasec:"EIC",salaire:60000,taux_emploi:0.88,risque_ia:"Faible",score_ia:0.8,pct_auto:"25%"},
-    {code:"K1204",metier:"Psychologue",secteur:"Santé mentale",riasec:"SIA",salaire:35000,taux_emploi:0.78,risque_ia:"Faible",score_ia:1,pct_auto:"5%"},
-    {code:"A1205",metier:"Graphiste / Designer",secteur:"Design",riasec:"AEC",salaire:32000,taux_emploi:0.75,risque_ia:"Moyen",score_ia:0.6,pct_auto:"45%"},
-    {code:"H2102",metier:"Électrotechnicien·ne",secteur:"BTP / Énergie",riasec:"RIC",salaire:28000,taux_emploi:0.92,risque_ia:"Faible",score_ia:0.9,pct_auto:"15%"},
-    {code:"M1301",metier:"Chef·fe de projet",secteur:"Management",riasec:"ECS",salaire:50000,taux_emploi:0.87,risque_ia:"Faible",score_ia:0.85,pct_auto:"20%"},
-    {code:"K1301",metier:"Assistant·e social·e",secteur:"Social",riasec:"SAI",salaire:26000,taux_emploi:0.88,risque_ia:"Faible",score_ia:1,pct_auto:"5%"},
-    {code:"F1501",metier:"Ingénieur·e mécanique",secteur:"Industrie",riasec:"RIE",salaire:48000,taux_emploi:0.91,risque_ia:"Faible",score_ia:0.8,pct_auto:"20%"},
-    {code:"C1209",metier:"Comptable",secteur:"Finance",riasec:"CES",salaire:32000,taux_emploi:0.87,risque_ia:"Fort",score_ia:0.3,pct_auto:"80%"},
-    {code:"M1201",metier:"Data Scientist",secteur:"Data / IA",riasec:"IRC",salaire:55000,taux_emploi:0.95,risque_ia:"Faible",score_ia:0.9,pct_auto:"20%"},
-    {code:"M1706",metier:"Juriste / Avocat·e",secteur:"Droit",riasec:"ESI",salaire:58000,taux_emploi:0.82,risque_ia:"Faible",score_ia:0.75,pct_auto:"30%"},
-    {code:"B1805",metier:"Agriculteur·trice bio",secteur:"Agriculture",riasec:"RSE",salaire:28000,taux_emploi:0.78,risque_ia:"Faible",score_ia:0.9,pct_auto:"20%"},
-    {code:"H2501",metier:"Menuisier·ière",secteur:"BTP / Artisanat",riasec:"RCA",salaire:26000,taux_emploi:0.89,risque_ia:"Faible",score_ia:0.9,pct_auto:"15%"},
-    {code:"G1803",metier:"Cuisinier·ière / Chef·fe",secteur:"Restauration",riasec:"RAE",salaire:24000,taux_emploi:0.82,risque_ia:"Faible",score_ia:0.9,pct_auto:"20%"},
-    {code:"N4101",metier:"Logisticien·ne",secteur:"Transport / Logistique",riasec:"CRE",salaire:30000,taux_emploi:0.85,risque_ia:"Moyen",score_ia:0.55,pct_auto:"55%"},
-    {code:"A1401",metier:"Photographe / Vidéaste",secteur:"Arts / Communication",riasec:"AES",salaire:25000,taux_emploi:0.55,risque_ia:"Moyen",score_ia:0.6,pct_auto:"40%"},
-    {code:"V7302",metier:"Acteur·trice / Artiste",secteur:"Arts / Culture",riasec:"AES",salaire:20000,taux_emploi:0.35,risque_ia:"Faible",score_ia:0.95,pct_auto:"10%"}
+    {metier:"Développeur·se web",secteur:"Numérique / IT",riasec:"IRC",rome:"M1855",ia:99,salaire:3530,stable:0.94},
+    {metier:"Médecin généraliste",secteur:"Santé",riasec:"ISC",rome:"J1102",ia:60,salaire:6020,stable:0.9},
+    {metier:"Infirmier·ère",secteur:"Santé",riasec:"SRI",rome:"J1506",ia:6,salaire:2620,stable:0.91,req:"S"},
+    {metier:"Professeur·e des écoles",secteur:"Éducation",riasec:"SAC",rome:"K2106",ia:47,salaire:2600,stable:0.89},
+    {metier:"Commercial·e",secteur:"Commerce",riasec:"ESC",rome:"D1410",ia:74,salaire:3160,stable:0.92},
+    {metier:"Responsable RH",secteur:"RH",riasec:"SEC",rome:"M1503",ia:36,salaire:4430,stable:0.95},
+    {metier:"Architecte",secteur:"Architecture",riasec:"AIR",rome:"F1101",ia:40,salaire:3260,stable:0.86},
+    {metier:"Journaliste",secteur:"Médias",riasec:"AES",rome:"E1106",ia:98,salaire:3540,stable:0.83},
+    {metier:"Consultant·e en stratégie",secteur:"Conseil",riasec:"EIC",rome:"M1429",ia:34,salaire:4730,stable:0.96},
+    {metier:"Psychologue",secteur:"Santé mentale",riasec:"SIA",rome:"K1104",ia:41,salaire:2620,stable:0.83},
+    {metier:"Graphiste / Designer",secteur:"Design",riasec:"AEC",rome:"E1205",ia:92,salaire:2370,stable:0.82},
+    {metier:"Électrotechnicien·ne",secteur:"BTP / Énergie",riasec:"RIC",rome:"I1309",ia:56,salaire:2380,stable:0.9},
+    {metier:"Chef·fe de projet",secteur:"Management",riasec:"ECS",rome:"M1828",ia:87,salaire:3960,stable:0.97},
+    {metier:"Assistant·e social·e",secteur:"Social",riasec:"SAI",rome:"K1201",ia:26,salaire:2200,stable:0.86},
+    {metier:"Ingénieur·e mécanique",secteur:"Industrie",riasec:"RIE",rome:"H1206",ia:65,salaire:4030,stable:0.96},
+    {metier:"Comptable",secteur:"Finance",riasec:"CES",rome:"M1203",ia:99,salaire:2480,stable:0.94},
+    {metier:"Data Scientist",secteur:"Data / IA",riasec:"IRC",rome:"M1405",ia:88,salaire:3760,stable:0.97},
+    {metier:"Juriste / Avocat·e",secteur:"Droit",riasec:"ESI",rome:"K1903",ia:44,salaire:4040,stable:0.93},
+    {metier:"Agriculteur·trice bio",secteur:"Agriculture",riasec:"RSE",rome:"A1416",ia:38,salaire:null,stable:null},
+    {metier:"Menuisier·ière",secteur:"BTP / Artisanat",riasec:"RCA",rome:"H2206",ia:37,salaire:1960,stable:0.93},
+    {metier:"Cuisinier·ière / Chef·fe",secteur:"Restauration",riasec:"RAE",rome:"G1609",ia:17,salaire:1750,stable:0.9},
+    {metier:"Logisticien·ne",secteur:"Transport / Logistique",riasec:"CRE",rome:"N1303",ia:86,salaire:2510,stable:0.92},
+    {metier:"Photographe / Vidéaste",secteur:"Arts / Communication",riasec:"AES",rome:"E1201",ia:79,salaire:2040,stable:0.79},
+    {metier:"Acteur·trice / Artiste",secteur:"Arts / Culture",riasec:"AES",rome:"L1203",ia:11,salaire:null,stable:0.09}
   ],
   formations:[
-    {nom:"Licence Droit",domaine:"Droit",niveau:"Licence",duree:3,selectivite:0.45,cout:200,riasec:"ESC",taux_insertion:0.62,risque_ia:"Faible",score_ia:0.6},
-    {nom:"Licence Psychologie",domaine:"Sciences humaines",niveau:"Licence",duree:3,selectivite:0.55,cout:200,riasec:"SIA",taux_insertion:0.58,risque_ia:"Faible",score_ia:1},
-    {nom:"Première année de médecine (voie unique 2027)",domaine:"Santé",niveau:"Bac+1",duree:1,selectivite:0.18,cout:450,riasec:"ISR",taux_insertion:0.91,risque_ia:"Faible",score_ia:1},
-    {nom:"BTS Comptabilité Gestion",domaine:"Gestion",niveau:"BTS",duree:2,selectivite:0.52,cout:500,riasec:"CES",taux_insertion:0.78,risque_ia:"Fort",score_ia:0.2},
-    {nom:"BTS Communication",domaine:"Communication",niveau:"BTS",duree:2,selectivite:0.48,cout:500,riasec:"AES",taux_insertion:0.72,risque_ia:"Moyen",score_ia:0.6},
-    {nom:"BUT Informatique",domaine:"Numérique",niveau:"BUT",duree:3,selectivite:0.40,cout:600,riasec:"IRC",taux_insertion:0.88,risque_ia:"Faible",score_ia:0.9},
-    {nom:"CPGE Scientifique",domaine:"Sciences",niveau:"CPGE",duree:2,selectivite:0.08,cout:300,riasec:"IRS",taux_insertion:0.95,risque_ia:"Faible",score_ia:0.8},
-    {nom:"CPGE Économique (ECG)",domaine:"Économie",niveau:"CPGE",duree:2,selectivite:0.10,cout:300,riasec:"ESC",taux_insertion:0.93,risque_ia:"Faible",score_ia:0.7},
-    {nom:"Licence Sciences de l'Éducation",domaine:"Éducation",niveau:"Licence",duree:3,selectivite:0.60,cout:200,riasec:"SAC",taux_insertion:0.65,risque_ia:"Faible",score_ia:0.9},
-    {nom:"BTS Design Graphique / DNMADE",domaine:"Design",niveau:"BTS",duree:2,selectivite:0.38,cout:800,riasec:"AEC",taux_insertion:0.68,risque_ia:"Moyen",score_ia:0.55},
-    {nom:"Licence Sciences de la Vie",domaine:"Biologie",niveau:"Licence",duree:3,selectivite:0.55,cout:200,riasec:"IRS",taux_insertion:0.60,risque_ia:"Faible",score_ia:0.7},
-    {nom:"BTS Électrotechnique",domaine:"Énergie / BTP",niveau:"BTS",duree:2,selectivite:0.50,cout:500,riasec:"RIC",taux_insertion:0.80,risque_ia:"Faible",score_ia:0.85},
-    {nom:"Licence STAPS",domaine:"Sports / Santé",niveau:"Licence",duree:3,selectivite:0.50,cout:200,riasec:"RSE",taux_insertion:0.55,risque_ia:"Faible",score_ia:0.8},
-    {nom:"Licence Économie-Gestion",domaine:"Économie",niveau:"Licence",duree:3,selectivite:0.50,cout:200,riasec:"ESC",taux_insertion:0.62,risque_ia:"Moyen",score_ia:0.5},
-    {nom:"BUT Génie Civil",domaine:"BTP",niveau:"BUT",duree:3,selectivite:0.42,cout:600,riasec:"RIE",taux_insertion:0.85,risque_ia:"Faible",score_ia:0.75},
-    {nom:"BTS SIO (Services Informatiques)",domaine:"Numérique",niveau:"BTS",duree:2,selectivite:0.45,cout:500,riasec:"IRC",taux_insertion:0.85,risque_ia:"Faible",score_ia:0.85}
+    {nom:"Licence portail santé (LPS)",domaine:"Santé",niveau:"1re année de licence",duree:1,cout:280,riasec:"ISR",acces:0.34,vise:"Médecin généraliste",note:"Accès 2025 : ancien PASS / LAS."},
+    {nom:"Diplôme d'État d'infirmier (IFSI)",domaine:"Santé",niveau:"Diplôme d'État",duree:3,cout:280,riasec:"SRI",acces:0.4,vise:"Infirmier·ère",req:"S"},
+    {nom:"Licence Psychologie",domaine:"Sciences humaines",niveau:"Licence",duree:3,cout:280,riasec:"SIA",acces:0.42,vise:"Psychologue"},
+    {nom:"Licence Sciences de l'Éducation",domaine:"Éducation",niveau:"Licence",duree:3,cout:280,riasec:"SAC",acces:0.55,vise:"Professeur·e des écoles"},
+    {nom:"DE d'assistant de service social",domaine:"Social",niveau:"Diplôme d'État",duree:3,cout:280,riasec:"SAI",vise:"Assistant·e social·e"},
+    {nom:"Licence Droit",domaine:"Droit",niveau:"Licence",duree:3,cout:280,riasec:"ESC",acces:0.56,vise:"Juriste / Avocat·e"},
+    {nom:"Licence AES (Administration économique et sociale)",domaine:"Gestion / RH",niveau:"Licence",duree:3,cout:280,riasec:"SEC",vise:"Responsable RH"},
+    {nom:"Licence Économie-Gestion",domaine:"Économie",niveau:"Licence",duree:3,cout:280,riasec:"ESC",acces:0.5,vise:"Commercial·e"},
+    {nom:"CPGE Économique (ECG)",domaine:"Économie",niveau:"CPGE",duree:2,cout:280,riasec:"EIC",vise:"Consultant·e en stratégie",localisation:"Grandes villes"},
+    {nom:"BUT Gestion des Entreprises (GEA)",domaine:"Gestion / Management",niveau:"BUT",duree:3,cout:280,riasec:"CES",vise:"Chef·fe de projet"},
+    {nom:"BTS Comptabilité et Gestion",domaine:"Gestion / Finance",niveau:"BTS",duree:2,cout:0,riasec:"CES",acces:0.58,vise:"Comptable"},
+    {nom:"BTS Support à l'Action Managériale (SAM)",domaine:"Gestion / Management",niveau:"BTS",duree:2,cout:0,riasec:"CES",acces:0.59},
+    {nom:"BTS Gestion des Transports et Logistique Associée",domaine:"Logistique",niveau:"BTS",duree:2,cout:0,riasec:"CRE",acces:0.435,vise:"Logisticien·ne"},
+    {nom:"BTS Tourisme",domaine:"Tourisme / Accueil",niveau:"BTS",duree:2,cout:0,riasec:"ESA",acces:0.48},
+    {nom:"Licence Langues Étrangères Appliquées (LEA)",domaine:"Langues / Commerce",niveau:"Licence",duree:3,cout:280,riasec:"ESA",acces:0.99,vise:"Commercial·e"},
+    {nom:"CPGE Scientifique",domaine:"Sciences / Ingénierie",niveau:"CPGE",duree:2,cout:280,riasec:"IRS",vise:"Ingénieur·e mécanique",localisation:"Grandes villes"},
+    {nom:"Licence Mathématiques et Informatique",domaine:"Data / Numérique",niveau:"Licence",duree:3,cout:280,riasec:"IRC",acces:0.63,vise:"Data Scientist"},
+    {nom:"BUT Informatique",domaine:"Numérique",niveau:"BUT",duree:3,cout:280,riasec:"IRC",vise:"Développeur·se web"},
+    {nom:"BTS SIO (Services Informatiques)",domaine:"Numérique",niveau:"BTS",duree:2,cout:0,riasec:"IRC",acces:0.515,vise:"Développeur·se web"},
+    {nom:"Licence Sciences de la Vie",domaine:"Biologie",niveau:"Licence",duree:3,cout:280,riasec:"IRS",acces:0.555},
+    {nom:"Licence STAPS",domaine:"Sports / Santé",niveau:"Licence",duree:3,cout:280,riasec:"RSE"},
+    {nom:"BTS Électrotechnique",domaine:"Énergie / BTP",niveau:"BTS",duree:2,cout:0,riasec:"RIC",acces:0.58,vise:"Électrotechnicien·ne"},
+    {nom:"BUT Génie Civil",domaine:"BTP",niveau:"BUT",duree:3,cout:280,riasec:"RIE"},
+    {nom:"BTS Développement et Réalisation Bois",domaine:"BTP / Artisanat",niveau:"BTS",duree:2,cout:0,riasec:"RCA",vise:"Menuisier·ière"},
+    {nom:"BTS Management en Hôtellerie-Restauration",domaine:"Restauration",niveau:"BTS",duree:2,cout:0,riasec:"RAE",vise:"Cuisinier·ière / Chef·fe",note:"Année de mise à niveau possible selon le bac."},
+    {nom:"BTSA Agronomie et Cultures Durables",domaine:"Agriculture",niveau:"BTS",duree:2,cout:0,riasec:"RSE",vise:"Agriculteur·trice bio"},
+    {nom:"Diplôme d'études en architecture (ENSA)",domaine:"Architecture",niveau:"École d'architecture",duree:3,cout:500,riasec:"AIR",vise:"Architecte",localisation:"Grandes villes"},
+    {nom:"DN MADE mention graphisme",domaine:"Design",niveau:"DN MADE",duree:3,cout:0,riasec:"AEC",vise:"Graphiste / Designer"},
+    {nom:"BTS Métiers de l'Audiovisuel",domaine:"Arts / Communication",niveau:"BTS",duree:2,cout:0,riasec:"AES",acces:0.09,vise:"Photographe / Vidéaste"},
+    {nom:"Licence Arts du Spectacle",domaine:"Arts / Culture",niveau:"Licence",duree:3,cout:280,riasec:"AES",vise:"Acteur·trice / Artiste"},
+    {nom:"BTS Communication",domaine:"Communication",niveau:"BTS",duree:2,cout:0,riasec:"AES",acces:0.45},
+    {nom:"Licence Histoire",domaine:"Sciences humaines",niveau:"Licence",duree:3,cout:280,riasec:"AES",acces:1.0,vise:"Journaliste"}
   ]
 },
 reconversion:{
   metiers:[
-    {code:"M1805",metier:"Développeur·se web / mobile",secteur:"IT / Numérique",riasec:"IRC",salaire:42000,taux_emploi:0.92,risque_ia:"Faible",score_ia:1,pct_auto:"45%"},
-    {code:"M1810",metier:"Chef·fe de projet IT",secteur:"IT / Management",riasec:"ECS",salaire:52000,taux_emploi:0.90,risque_ia:"Faible",score_ia:1,pct_auto:"20%"},
-    {code:"K2107",metier:"Infirmier·ère",secteur:"Santé",riasec:"SRI",req:"S",salaire:30000,taux_emploi:0.97,risque_ia:"Faible",score_ia:1,pct_auto:"10%",duree_min_formation:36},
-    {code:"K1104",metier:"Médecin",secteur:"Santé",riasec:"ISC",req:"I",salaire:85000,taux_emploi:0.99,risque_ia:"Faible",score_ia:1,pct_auto:"15%",duree_min_formation:84,note_reconversion:"⚠️ Reconversion 7+ ans."},
-    {code:"K1301",metier:"Travailleur·se social·e",secteur:"Social",riasec:"SAI",req:"S",salaire:26000,taux_emploi:0.88,risque_ia:"Faible",score_ia:1,pct_auto:"5%"},
-    {code:"G1201",metier:"Enseignant·e",secteur:"Éducation",riasec:"SAC",salaire:30000,taux_emploi:0.91,risque_ia:"Faible",score_ia:1,pct_auto:"20%"},
-    {code:"D1503",metier:"Commercial·e B2B",secteur:"Commerce",riasec:"ESC",salaire:42000,taux_emploi:0.84,risque_ia:"Moyen",score_ia:0.6,pct_auto:"50%"},
-    {code:"M1403",metier:"Consultant·e RH",secteur:"RH / Conseil",riasec:"SEC",salaire:45000,taux_emploi:0.85,risque_ia:"Moyen",score_ia:0.7,pct_auto:"40%"},
-    {code:"M1201",metier:"Data Analyst",secteur:"Data / BI",riasec:"ICS",salaire:48000,taux_emploi:0.92,risque_ia:"Faible",score_ia:0.8,pct_auto:"25%"},
-    {code:"K1204",metier:"Coach / Formateur·trice",secteur:"Coaching / Formation",riasec:"SE",req:"S",salaire:38000,taux_emploi:0.80,risque_ia:"Faible",score_ia:0.9,pct_auto:"15%"},
-    {code:"B1601",metier:"Thérapeute / Ostéopathe",secteur:"Bien-être / Santé",riasec:"SIA",salaire:38000,taux_emploi:0.82,risque_ia:"Faible",score_ia:0.95,pct_auto:"5%"},
-    {code:"H2101",metier:"Technicien·ne énergies renouvelables",secteur:"Énergie / Environnement",riasec:"RIC",salaire:32000,taux_emploi:0.91,risque_ia:"Faible",score_ia:0.9,pct_auto:"15%"},
-    {code:"H2501",metier:"Artisan menuisier·ière",secteur:"Artisanat / BTP",riasec:"RA",salaire:28000,taux_emploi:0.85,risque_ia:"Faible",score_ia:0.9,pct_auto:"15%"},
-    {code:"B1202",metier:"Agriculteur·trice bio",secteur:"Agriculture",riasec:"RA",salaire:26000,taux_emploi:0.72,risque_ia:"Faible",score_ia:0.9,pct_auto:"20%"},
-    {code:"M1706",metier:"Juriste / Avocat·e",secteur:"Droit",riasec:"ESI",salaire:55000,taux_emploi:0.82,risque_ia:"Faible",score_ia:0.75,pct_auto:"30%"},
-    {code:"G1401",metier:"Responsable formation",secteur:"RH / Formation",riasec:"SE",salaire:45000,taux_emploi:0.83,risque_ia:"Faible",score_ia:0.8,pct_auto:"25%"},
-    {code:"A1101",metier:"Designer graphique / UX",secteur:"Design / Digital",riasec:"AIC",salaire:40000,taux_emploi:0.78,risque_ia:"Moyen",score_ia:0.65,pct_auto:"40%"},
-    {code:"C1303",metier:"Contrôleur·se de gestion",secteur:"Finance",riasec:"CIE",salaire:50000,taux_emploi:0.87,risque_ia:"Fort",score_ia:0.4,pct_auto:"75%"},
-    {code:"M1303",metier:"Entrepreneur·e / Freelance",secteur:"Entrepreneuriat",riasec:"ES",salaire:45000,taux_emploi:0.70,risque_ia:"Faible",score_ia:0.8,pct_auto:"20%"}
+    {metier:"Développeur·se web / mobile",secteur:"IT / Numérique",riasec:"IRC",rome:"M1855",ia:99,salaire:3530,stable:0.94},
+    {metier:"Chef·fe de projet IT",secteur:"IT / Management",riasec:"ECS",rome:"M1853",ia:92,salaire:3960,stable:0.97},
+    {metier:"Infirmier·ère",secteur:"Santé",riasec:"SRI",rome:"J1506",ia:6,salaire:2620,stable:0.91,req:"S",duree_min_formation:36},
+    {metier:"Médecin",secteur:"Santé",riasec:"ISC",rome:"J1102",ia:60,salaire:6020,stable:0.9,req:"I",duree_min_formation:120,note_reconversion:"⚠️ Environ 10 ans d'études."},
+    {metier:"Travailleur·se social·e",secteur:"Social",riasec:"SAI",rome:"K1201",ia:26,salaire:2200,stable:0.86,req:"S",duree_min_formation:36},
+    {metier:"Enseignant·e",secteur:"Éducation",riasec:"SAC",rome:"K2106",ia:47,salaire:2600,stable:0.89,duree_min_formation:36},
+    {metier:"Commercial·e B2B",secteur:"Commerce",riasec:"ESC",rome:"D1416",ia:94,salaire:3160,stable:0.92},
+    {metier:"Consultant·e RH",secteur:"RH / Conseil",riasec:"SEC",rome:"M1503",ia:36,salaire:4430,stable:0.95},
+    {metier:"Data Analyst",secteur:"Data / BI",riasec:"ICS",rome:"M1419",ia:96,salaire:3760,stable:0.97},
+    {metier:"Coach / Formateur·trice",secteur:"Coaching / Formation",riasec:"SE",rome:"K2111",ia:55,salaire:2260,stable:0.79,req:"S"},
+    {metier:"Thérapeute / Ostéopathe",secteur:"Bien-être / Santé",riasec:"SIA",rome:"J1408",ia:6,salaire:null,stable:null,duree_min_formation:60},
+    {metier:"Technicien·ne énergies renouvelables",secteur:"Énergie / Environnement",riasec:"RIC",rome:"F1602",ia:22,salaire:1990,stable:0.88},
+    {metier:"Artisan menuisier·ière",secteur:"Artisanat / BTP",riasec:"RA",rome:"H2206",ia:37,salaire:1960,stable:0.93},
+    {metier:"Agriculteur·trice bio",secteur:"Agriculture",riasec:"RA",rome:"A1416",ia:38,salaire:null,stable:null},
+    {metier:"Juriste / Avocat·e",secteur:"Droit",riasec:"ESI",rome:"K1903",ia:44,salaire:4040,stable:0.93,duree_min_formation:60},
+    {metier:"Responsable formation",secteur:"RH / Formation",riasec:"SE",rome:"M1504",ia:48,salaire:3540,stable:0.91},
+    {metier:"Designer graphique / UX",secteur:"Design / Digital",riasec:"AIC",rome:"E1206",ia:80,salaire:2370,stable:0.82},
+    {metier:"Contrôleur·se de gestion",secteur:"Finance",riasec:"CIE",rome:"M1204",ia:93,salaire:4490,stable:0.98},
+    {metier:"Entrepreneur·e / Freelance",secteur:"Entrepreneuriat",riasec:"ES",ia:null,salaire:null,stable:null},
+    {metier:"Responsable logistique",secteur:"Logistique",riasec:"CR",rome:"N1301",ia:70,salaire:4090,stable:0.97},
+    {metier:"Journaliste / Rédacteur·trice",secteur:"Médias / Communication",riasec:"AE",rome:"E1106",ia:98,salaire:3540,stable:0.83}
   ],
   formations:[
-    {nom:"Titre Pro Développeur·se Web",duree:6,cout:3500,cpf:"Oui",niveau:"Niveau 5",risque_ia:"Faible",score_ia:1,taux_insertion:0.88,riasec:"IRC",domaine:"IT / Numérique"},
-    {nom:"BTS Manager Commercial (VAE)",duree:12,cout:4000,cpf:"Oui",niveau:"Niveau 5",risque_ia:"Moyen",score_ia:0.6,taux_insertion:0.74,riasec:"ESC",domaine:"Commerce"},
-    {nom:"Licence Pro Management",duree:12,cout:5000,cpf:"Partiel",niveau:"Niveau 6",risque_ia:"Moyen",score_ia:0.6,taux_insertion:0.78,riasec:"ECS",domaine:"Management"},
-    {nom:"MBA Management et Stratégie",duree:18,cout:12000,cpf:"Partiel",niveau:"Niveau 7",risque_ia:"Faible",score_ia:1,taux_insertion:0.85,riasec:"ECS",domaine:"Management"},
-    {nom:"CQP Infirmier·ière (VAE)",duree:24,cout:2000,cpf:"Non",niveau:"Niveau 6",risque_ia:"Faible",score_ia:1,taux_insertion:0.95,riasec:"SRI",req:"S",domaine:"Santé"},
-    {nom:"Formation Data Analyst",duree:6,cout:4500,cpf:"Oui",niveau:"Niveau 5",risque_ia:"Faible",score_ia:0.8,taux_insertion:0.87,riasec:"ICS",domaine:"Data / BI"},
-    {nom:"Certification PMP",duree:3,cout:2500,cpf:"Oui",niveau:"Certification",risque_ia:"Faible",score_ia:0.85,taux_insertion:0.82,riasec:"ECS",domaine:"Management"},
-    {nom:"Titre Pro Coach Professionnel",duree:12,cout:6000,cpf:"Oui",niveau:"Niveau 6",risque_ia:"Faible",score_ia:0.9,taux_insertion:0.72,riasec:"SI",domaine:"Coaching / Formation"},
-    {nom:"CAP Électricien·ne",duree:12,cout:1500,cpf:"Oui",niveau:"Niveau 3",risque_ia:"Faible",score_ia:0.85,taux_insertion:0.88,riasec:"RI",req:"R",domaine:"Énergie / Environnement"},
-    {nom:"Titre Pro Formateur·trice",duree:9,cout:3000,cpf:"Oui",niveau:"Niveau 5",risque_ia:"Faible",score_ia:0.85,taux_insertion:0.78,riasec:"SA",domaine:"Coaching / Formation"},
-    {nom:"BTS Énergies Renouvelables",duree:24,cout:600,cpf:"Non",niveau:"Niveau 5",risque_ia:"Faible",score_ia:0.9,taux_insertion:0.82,riasec:"RI",domaine:"Énergie / Environnement"},
-    {nom:"Formation Permaculture",duree:9,cout:3500,cpf:"Oui",niveau:"Certification",risque_ia:"Faible",score_ia:0.95,taux_insertion:0.70,riasec:"RA",domaine:"Agriculture"},
-    {nom:"Master Design UX",duree:24,cout:8000,cpf:"Non",niveau:"Niveau 7",risque_ia:"Moyen",score_ia:0.65,taux_insertion:0.80,riasec:"AI",domaine:"Design / Digital"}
+    {nom:"Titre Pro Développeur Web et Web Mobile",domaine:"IT / Numérique",niveau:"Niveau 5",duree:6,cout:3500,riasec:"IRC",vise:"Développeur·se web / mobile",cpf:"Oui"},
+    {nom:"Formation Data Analyst",domaine:"Data / BI",niveau:"Niveau 5 à 6",duree:6,cout:4500,riasec:"ICS",vise:"Data Analyst",cpf:"Oui"},
+    {nom:"Certification PMP",domaine:"Management",niveau:"Certification",duree:3,cout:2500,riasec:"ECS",vise:"Chef·fe de projet IT",cpf:"À vérifier"},
+    {nom:"MBA Management et Stratégie",domaine:"Management",niveau:"Niveau 7",duree:18,cout:12000,riasec:"ECS",vise:"Chef·fe de projet IT",cpf:"Partiel",localisation:"Grandes villes"},
+    {nom:"Licence Pro Métiers de la GRH",domaine:"RH / Formation",niveau:"Niveau 6",duree:12,cout:5000,riasec:"SE",vise:"Responsable formation",cpf:"Partiel"},
+    {nom:"Titre Pro Assistant·e Ressources Humaines",domaine:"RH / Formation",niveau:"Niveau 5",duree:9,cout:3200,riasec:"SE",vise:"Consultant·e RH",cpf:"Oui"},
+    {nom:"BTS Négociation et Relation Client (NDRC)",domaine:"Commerce",niveau:"Niveau 5",duree:24,cout:4000,riasec:"ESC",vise:"Commercial·e B2B",cpf:"Oui",note:"VAE possible avec un an d'expérience."},
+    {nom:"Diplôme d'État d'infirmier (IFSI)",domaine:"Santé",niveau:"Niveau 6",duree:36,cout:16200,riasec:"SRI",vise:"Infirmier·ère",cpf:"Oui",req:"S",note:"Coût indicatif, variable selon l'IFSI et votre statut. Financements possibles : employeur, Région, CPF, France Travail."},
+    {nom:"Études de médecine (via la licence portail santé)",domaine:"Santé",niveau:"Doctorat",duree:120,cout:2800,riasec:"ISC",vise:"Médecin",cpf:"Non",req:"I",note:"Durée totale, internat compris."},
+    {nom:"DE d'assistant de service social",domaine:"Social",niveau:"Niveau 6",duree:36,cout:null,riasec:"SAI",vise:"Travailleur·se social·e",cpf:"Oui",req:"S",note:"VAE possible. Coût variable : demandez un devis et vérifiez les financements."},
+    {nom:"Concours enseignant, puis formation rémunérée",domaine:"Éducation",niveau:"Niveau 7",duree:36,cout:null,riasec:"SAC",vise:"Enseignant·e",cpf:"À vérifier",note:"Licence demandée. Durée estimée, préparation comprise."},
+    {nom:"Diplôme d'ostéopathe (école agréée)",domaine:"Bien-être / Santé",niveau:"Niveau 7",duree:60,cout:null,riasec:"SIA",vise:"Thérapeute / Ostéopathe",cpf:"À vérifier",note:"Coût variable : demandez un devis et vérifiez les financements."},
+    {nom:"Titre Pro Formateur·trice Professionnel·le d'Adultes",domaine:"Coaching / Formation",niveau:"Niveau 5",duree:9,cout:3000,riasec:"SA",vise:"Coach / Formateur·trice",cpf:"Oui"},
+    {nom:"Titre RNCP Coach Professionnel",domaine:"Coaching / Formation",niveau:"Niveau 6",duree:12,cout:6000,riasec:"SI",vise:"Coach / Formateur·trice",cpf:"Oui"},
+    {nom:"Certification Coach (ICF)",domaine:"Coaching / Formation",niveau:"Certification",duree:12,cout:5500,riasec:"SI",vise:"Coach / Formateur·trice",cpf:"Partiel"},
+    {nom:"CAP Électricien·ne",domaine:"Énergie / Environnement",niveau:"Niveau 3",duree:12,cout:1500,riasec:"RI",vise:"Technicien·ne énergies renouvelables",cpf:"Oui",req:"R"},
+    {nom:"BTS Fluides, Énergies, Domotique (FED)",domaine:"Énergie / Environnement",niveau:"Niveau 5",duree:24,cout:600,riasec:"RI",vise:"Technicien·ne énergies renouvelables",cpf:"Oui"},
+    {nom:"CAP Menuisier Fabricant",domaine:"Artisanat / BTP",niveau:"Niveau 3",duree:12,cout:null,riasec:"RA",vise:"Artisan menuisier·ière",cpf:"Oui",note:"Coût variable : demandez un devis et vérifiez les financements."},
+    {nom:"BPREA (Responsable d'Entreprise Agricole)",domaine:"Agriculture",niveau:"Niveau 4",duree:12,cout:3500,riasec:"RA",vise:"Agriculteur·trice bio",cpf:"Oui"},
+    {nom:"Titre Pro Concepteur Designer UI",domaine:"Design / Digital",niveau:"Niveau 6",duree:9,cout:null,riasec:"AI",vise:"Designer graphique / UX",cpf:"Oui",note:"Coût variable : demandez un devis et vérifiez les financements."},
+    {nom:"École de journalisme",domaine:"Médias / Communication",niveau:"Niveau 6 à 7",duree:24,cout:null,riasec:"AE",vise:"Journaliste / Rédacteur·trice",cpf:"À vérifier",note:"Coût variable : demandez un devis et vérifiez les financements."},
+    {nom:"Licence et Master Droit",domaine:"Droit",niveau:"Niveau 7",duree:60,cout:1400,riasec:"ESI",vise:"Juriste / Avocat·e",cpf:"Non",note:"Ajoutez environ 2 ans pour devenir avocat·e."},
+    {nom:"DCG (Diplôme de Comptabilité et de Gestion)",domaine:"Finance",niveau:"Niveau 6",duree:36,cout:null,riasec:"CIE",vise:"Contrôleur·se de gestion",cpf:"Oui",note:"Coût variable : demandez un devis et vérifiez les financements."},
+    {nom:"Titre Pro Exploitation Logistique (TSMEL)",domaine:"Logistique",niveau:"Niveau 5",duree:7,cout:null,riasec:"CR",vise:"Responsable logistique",cpf:"Oui",note:"Coût variable : demandez un devis et vérifiez les financements."},
+    {nom:"Formation à la création d'entreprise (CCI / CMA)",domaine:"Entrepreneuriat",niveau:"Attestation",duree:1,cout:null,riasec:"ES",vise:"Entrepreneur·e / Freelance",cpf:"À vérifier",note:"Coût variable : demandez un devis et vérifiez les financements."}
   ],
   entrepreneuriat:[
     {type:"Micro-entrepreneur",modele:"Services / Vente directe",capital:"0–5 000 €",aides:"ACRE, ARCE, PCE"},
@@ -694,8 +759,8 @@ reconversion:{
     {nom:"ARE (Allocation Retour Emploi)",org:"France Travail",montant:"Jusqu'à 75% du salaire antérieur"},
     {nom:"CPF (Compte Personnel Formation)",org:"Caisse des dépôts",montant:"Jusqu'à 5 000 € (ou 8 000 €)"},
     {nom:"Transitions Pro",org:"CPIR",montant:"100% salaire + frais formation"},
-    {nom:"ACRE",org:"URSSAF",montant:"Exonération cotisations 1ère année"},
-    {nom:"ARCE",org:"France Travail",montant:"45% des droits ARE restants"}
+    {nom:"ACRE",org:"URSSAF",montant:"Exonération de 25% des cotisations, 12 mois"},
+    {nom:"ARCE",org:"France Travail",montant:"60% des droits ARE restants"}
   ]
 }};
 
@@ -713,19 +778,19 @@ const CQ_O_EXPRESS=["Mathématiques","Langues","Informatique","Communication","C
 const CQ_R_EXPRESS=["Gestion de projet","Informatique / Bureautique","Communication","Leadership","Analyse de données","Formation / Pédagogie","Relation client","Adaptabilité"];
 
 const NEURO_METIER={
-  hpi:{bonus:["Recherche","Ingénierie","Numérique / IT","Enseignement","Stratégie"],malus:[],fort:false,w:0.8},
-  hpe:{bonus:["Santé","Accompagnement","Social","RH","Arts","Communication"],malus:[],fort:false,w:0.6},
-  zebre:{bonus:["Recherche","Arts","Accompagnement","Ingénierie"],malus:["Commerce","Logistique"],fort:false,w:0.7},
-  "2e":{bonus:["Recherche","Ingénierie","Numérique / IT","Arts","Santé"],malus:[],fort:false,w:0.7},
-  hpc:{bonus:["Arts","Communication","Architecture","Numérique / IT","Design"],malus:[],fort:false,w:0.6},
-  tdah:{bonus:["Commerce","Numérique / IT","Arts","Communication","Santé"],malus:["Finance","Droit","Comptabilité","Logistique"],fort:false,w:0.7},
-  dyslexie:{bonus:["Arts","Numérique / IT","Architecture","Ingénierie","Commerce"],malus:["Droit","Communication"],fort:false,w:0.5},
-  dysortho:{bonus:["Numérique / IT","Arts","Ingénierie","Santé"],malus:["Communication","Droit"],fort:false,w:0.4},
-  dyscalc:{bonus:["Arts","Communication","Social","Santé","RH"],malus:["Finance","Ingénierie","Comptabilité"],fort:false,w:0.5},
-  dysprax:{bonus:["Numérique / IT","Recherche","Arts","Communication"],malus:["Logistique","BTP","Agriculture"],fort:false,w:0.4},
-  dysphasie:{bonus:["Numérique / IT","Arts","Recherche","Ingénierie"],malus:["Commerce","Communication"],fort:false,w:0.4},
-  tsa:{bonus:["Numérique / IT","Recherche","Ingénierie","Logistique","Finance"],malus:["Commerce","Social","RH","Communication"],fort:true,w:1.0},
-  hyper:{bonus:["Santé","Social","Arts","Environnement","Accompagnement","Éducation"],malus:["Commerce","Finance","Logistique"],fort:false,w:0.7}
+  hpi:{bonus:["Recherche","Ingénierie","Industrie","Numérique","Éducation","Conseil"],malus:[],fort:false,w:0.8},
+  hpe:{bonus:["Santé","Coaching","Social","RH","Arts","Communication"],malus:[],fort:false,w:0.6},
+  zebre:{bonus:["Recherche","Arts","Coaching","Ingénierie","Industrie"],malus:["Commerce","Logistique"],fort:false,w:0.7},
+  "2e":{bonus:["Recherche","Ingénierie","Industrie","Numérique","Arts","Santé"],malus:[],fort:false,w:0.7},
+  hpc:{bonus:["Arts","Communication","Architecture","Numérique","Design"],malus:[],fort:false,w:0.6},
+  tdah:{bonus:["Commerce","Numérique","Arts","Communication","Santé"],malus:["Finance","Droit","Comptabilité","Logistique"],fort:false,w:0.7},
+  dyslexie:{bonus:["Arts","Numérique","Architecture","Ingénierie","Industrie","Commerce"],malus:["Droit","Communication"],fort:false,w:0.5},
+  dysortho:{bonus:["Numérique","Arts","Ingénierie","Industrie","Santé"],malus:["Communication","Droit"],fort:false,w:0.4},
+  dyscalc:{bonus:["Arts","Communication","Social","Santé","RH"],malus:["Finance","Ingénierie","Industrie","Comptabilité"],fort:false,w:0.5},
+  dysprax:{bonus:["Numérique","Recherche","Arts","Communication"],malus:["Logistique","BTP","Agriculture"],fort:false,w:0.4},
+  dysphasie:{bonus:["Numérique","Arts","Recherche","Ingénierie","Industrie"],malus:["Commerce","Communication"],fort:false,w:0.4},
+  tsa:{bonus:["Numérique","Recherche","Ingénierie","Industrie","Logistique","Finance"],malus:["Commerce","Social","RH","Communication"],fort:true,w:1.0},
+  hyper:{bonus:["Santé","Social","Arts","Environnement","Coaching","Éducation"],malus:["Commerce","Finance","Logistique"],fort:false,w:0.7}
 };
 
 function scoreNeuro(secteur,neuroList){
@@ -760,6 +825,7 @@ function getRTotal(){return getRQ().length;}
 function getRThreshold(){return Math.ceil(getRTotal()/2);}
 
 function setMode(m){
+  if(m===mode&&!_isRestoring)return; // re-cliquer ne doit pas effacer les réponses
   mode=m;
   document.getElementById('mc-o').classList.toggle('selected',m==='orientation');
   document.getElementById('mc-r').classList.toggle('selected',m==='reconversion');
@@ -772,6 +838,7 @@ function setMode(m){
   resetAns();buildAll();saveState();
 }
 function setDepth(d){
+  if(d===depth&&!_isRestoring)return;
   depth=d;
   document.getElementById('dc-express').classList.toggle('selected',d==='express');
   document.getElementById('dc-full').classList.toggle('selected',d==='full');
@@ -791,15 +858,18 @@ function buildAll(){
   buildContraintes();
   document.getElementById('rp').textContent='0 / '+getRTotal()+' répondus';
   document.getElementById('rpf').style.width='0%';
+  document.getElementById('btn-next-riasec').disabled=true;
+  document.getElementById('live-radar').classList.remove('visible');
+  document.getElementById('rescontent').innerHTML='';
 }
 
 function qr(i,cat,txt,dom){
-  const o=[1,2,3,4,5].map(v=>`<label><input type="radio" name="${cat}_${i}" value="${v}" onchange="sa('${cat}',${i},${v})"><span>${v}</span></label>`).join('');
-  return `<div class="q-row" data-cat="${cat}" data-i="${i}"><span class="q-num">${i+1}</span><span class="q-text">${txt}</span><span class="q-dom ${dom}">${dom}</span><div class="likert">${o}</div></div>`;
+  const o=[1,2,3,4,5].map(v=>`<label><input type="radio" aria-label="${v} sur 5" name="${cat}_${i}" value="${v}" onchange="sa('${cat}',${i},${v})"><span>${v}</span></label>`).join('');
+  return `<div class="q-row" data-cat="${cat}" data-i="${i}"><span class="q-num">${i+1}</span><span class="q-text">${txt}</span><span class="q-dom ${dom}">${dom}</span><div class="likert" role="radiogroup" aria-label="${txt}">${o}</div></div>`;
 }
 function qs(i,cat,txt){
-  const o=[1,2,3,4,5].map(v=>`<label><input type="radio" name="${cat}_${i}" value="${v}" onchange="sa('${cat}',${i},${v})"><span>${v}</span></label>`).join('');
-  return `<div class="q-row" data-cat="${cat}" data-i="${i}"><span class="q-num">${i+1}</span><span class="q-text">${txt}</span><div class="likert">${o}</div></div>`;
+  const o=[1,2,3,4,5].map(v=>`<label><input type="radio" aria-label="${v} sur 5" name="${cat}_${i}" value="${v}" onchange="sa('${cat}',${i},${v})"><span>${v}</span></label>`).join('');
+  return `<div class="q-row" data-cat="${cat}" data-i="${i}"><span class="q-num">${i+1}</span><span class="q-text">${txt}</span><div class="likert" role="radiogroup" aria-label="${txt}">${o}</div></div>`;
 }
 
 function sa(cat,i,v){
@@ -823,12 +893,12 @@ function sa(cat,i,v){
 function updateMiniRadar(){
   const r=calcRIASEC();
   const vals=[r.R,r.I,r.A,r.S,r.E,r.C];
-  const wrap=document.getElementById('mini-radar').parentElement;
+  const wrap=document.getElementById('mini-radar-wrap');
   if(window.CHART_FAILED||typeof Chart==='undefined'){svgRadar(wrap,vals,160,100);return;}
   const ctx=document.getElementById('mini-radar');
   if(!ctx)return;
   if(miniRadar)miniRadar.destroy();
-  miniRadar=new Chart(ctx,{type:'radar',data:{labels:['R','I','A','S','E','C'],datasets:[{data:vals,backgroundColor:'rgba(79,70,229,0.15)',borderColor:'#4f46e5',borderWidth:2,pointBackgroundColor:'#4f46e5',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{display:false},grid:{color:'rgba(100,116,139,.15)'},angleLines:{color:'rgba(100,116,139,.15)'},pointLabels:{font:{size:11,weight:'600'},color:'#4a5169'}}}}});
+  miniRadar=new Chart(ctx,{type:'radar',data:{labels:['R','I','A','S','E','C'],datasets:[{data:vals,backgroundColor:'rgba(79,70,229,0.15)',borderColor:'#4f46e5',borderWidth:2,pointBackgroundColor:'#4f46e5',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{display:false},grid:{color:'rgba(100,116,139,.15)'},angleLines:{color:'rgba(100,116,139,.15)'},pointLabels:{font:{size:11,weight:'600'},color:getComputedStyle(document.documentElement).getPropertyValue('--text-soft')}}}}});
 }
 
 function svgRadar(wrap,vals,cx,size){
@@ -840,7 +910,7 @@ function svgRadar(wrap,vals,cx,size){
   const dpts=vals.map((v,i)=>pt(v/100*R,i));
   const dpoly=`<polygon points="${dpts.map(p=>p.join(',')).join(' ')}" fill="rgba(79,70,229,.15)" stroke="#4f46e5" stroke-width="2"/>`;
   const dots=dpts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#4f46e5"/>`).join('');
-  const labels=['R','I','A','S','E','C'].map((l,i)=>{const p=pt(R+14,i);return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#4a5169">${l}</text>`;}).join('');
+  const labels=['R','I','A','S','E','C'].map((l,i)=>{const p=pt(R+14,i);return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="currentColor">${l}</text>`;}).join('');
   wrap.innerHTML=`<svg viewBox="0 0 ${CX*2} ${CY*2}" style="width:100%;height:100%">${rings}${axes}${dpoly}${dots}${labels}</svg>`;
 }
 
@@ -848,30 +918,31 @@ function buildContraintes(){
   const f=document.getElementById('confields');
   if(!f)return;
   if(mode==='orientation'){
-    f.innerHTML='<div class="field"><label>Budget annuel max (€)</label><input type="number" id="cb" placeholder="Ex : 5000" min="0"></div>'+
-      '<div class="field"><label>Distance max (km)</label><input type="number" id="cd" placeholder="Ex : 50" min="0"></div>'+
-      '<div class="field"><label>Énergie / santé (/10)</label><input type="number" id="ce" placeholder="Ex : 7" min="1" max="10"></div>'+
-      '<div class="field"><label>Obligations familiales</label><select id="cf"><option value="aucune">Aucune</option><option value="faible">Faibles</option><option value="moderees">Modérées</option><option value="fortes">Fortes</option></select></div>'+
-      '<div class="field"><label>Aide financière</label><select id="caf"><option value="aucune">Aucune</option><option value="bourse">Bourse / CAF</option><option value="famille">Soutien familial</option><option value="multiple">Multiple</option></select></div>'+
-      '<div class="field"><label>Capital social (réseau)</label><select id="cr"><option value="faible">Faible</option><option value="moyen">Moyen</option><option value="fort">Fort</option></select></div>';
+    f.innerHTML='<div class="field"><label for="cb">Budget annuel max (€)</label><input type="number" id="cb" placeholder="Ex : 5000" min="0"></div>'+
+      '<div class="field"><label for="cd">Distance max (km)</label><input type="number" id="cd" placeholder="Ex : 50" min="0"></div>'+
+      '<div class="field"><label for="ce">Énergie / santé (/10)</label><input type="number" id="ce" placeholder="Ex : 7" min="1" max="10"></div>'+
+      '<div class="field"><label for="cf">Obligations familiales</label><select id="cf"><option value="aucune">Aucune</option><option value="faible">Faibles</option><option value="moderees">Modérées</option><option value="fortes">Fortes</option></select></div>'+
+      '<div class="field"><label for="caf">Aide financière</label><select id="caf"><option value="aucune">Aucune</option><option value="bourse">Bourse / CAF</option><option value="famille">Soutien familial</option><option value="multiple">Multiple</option></select></div>'+
+      '<div class="field"><label for="cr">Capital social (réseau)</label><select id="cr"><option value="faible">Faible</option><option value="moyen">Moyen</option><option value="fort">Fort</option></select></div>';
   }else{
-    f.innerHTML='<div class="field"><label>Budget disponible (€)</label><input type="number" id="cb" placeholder="Ex : 10000" min="0"></div>'+
-      '<div class="field"><label>Temps dispo (h/semaine)</label><input type="number" id="ct" placeholder="Ex : 20" min="0" max="60"></div>'+
-      '<div class="field"><label>Durée max reconversion (mois)</label><input type="number" id="cdur" placeholder="Ex : 18" min="1"></div>'+
-      '<div class="field"><label>Mobilité</label><select id="cm"><option value="nulle">Aucune</option><option value="regionale">Régionale</option><option value="nationale">Nationale</option><option value="totale">Totale</option></select></div>'+
-      '<div class="field"><label>Énergie / santé (/10)</label><input type="number" id="ce" placeholder="Ex : 7" min="1" max="10"></div>'+
-      '<div class="field"><label>Obligations familiales</label><select id="cf"><option value="aucune">Aucune</option><option value="faible">Faibles</option><option value="moderees">Modérées</option><option value="fortes">Fortes</option></select></div>'+
-      '<div class="field"><label>Objectif principal</label><select id="co"><option value="salarie">Salarié·e nouveau domaine</option><option value="independant">Indépendant·e</option><option value="entrepreneur">Entrepreneur·e</option><option value="mixte">Mixte</option></select></div>'+
-      '<div class="field"><label>Tolérance au risque</label><select id="cri"><option value="faible">Faible (sécurité)</option><option value="moyen">Moyen</option><option value="fort">Fort</option></select></div>';
+    f.innerHTML='<div class="field"><label for="cb">Budget disponible (€)</label><input type="number" id="cb" placeholder="Ex : 10000" min="0"></div>'+
+      '<div class="field"><label for="ct">Temps dispo (h/semaine)</label><input type="number" id="ct" placeholder="Ex : 20" min="0" max="60"></div>'+
+      '<div class="field"><label for="cdur">Durée max reconversion (mois)</label><input type="number" id="cdur" placeholder="Ex : 18" min="1"></div>'+
+      '<div class="field"><label for="cm">Mobilité</label><select id="cm"><option value="nulle">Aucune</option><option value="regionale" selected>Régionale</option><option value="nationale">Nationale</option><option value="totale">Totale</option></select></div>'+
+      '<div class="field"><label for="ce">Énergie / santé (/10)</label><input type="number" id="ce" placeholder="Ex : 7" min="1" max="10"></div>'+
+      '<div class="field"><label for="cf">Obligations familiales</label><select id="cf"><option value="aucune">Aucune</option><option value="faible">Faibles</option><option value="moderees">Modérées</option><option value="fortes">Fortes</option></select></div>'+
+      '<div class="field"><label for="co">Objectif principal</label><select id="co"><option value="salarie">Salarié·e nouveau domaine</option><option value="independant">Indépendant·e</option><option value="entrepreneur">Entrepreneur·e</option><option value="mixte">Mixte</option></select></div>'+
+      '<div class="field"><label for="cri">Tolérance au risque</label><select id="cri"><option value="faible">Faible (sécurité)</option><option value="moyen">Moyen</option><option value="fort">Fort</option></select></div>';
   }
 }
 
 function goStep(n){
   if(n>0&&n!==5&&!mode){toast('Choisissez d\'abord une situation');return;}
+  if(n===4&&!document.getElementById('rescontent').innerHTML){toast('Terminez le questionnaire pour voir vos résultats');return;}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.step').forEach((s,i)=>{
     s.classList.remove('active','done');
-    if(i<n)s.classList.add('done');else if(i===n)s.classList.add('active');
+    if(i<n&&n!==5)s.classList.add('done');else if(i===n)s.classList.add('active');
   });
   document.getElementById('page-'+n).classList.add('active');
   const wa=document.getElementById('wa-float');
@@ -897,39 +968,142 @@ function calcRIASEC(){
   Object.keys(sc).forEach(k=>{n[k]=cnt[k]>0?Math.round(sc[k]/(cnt[k]*5)*100):50;});
   return n;
 }
-function calcV(){let s=0,c=0;getVQ().forEach((_,i)=>{if(ans.v[i]){s+=ans.v[i];c++;}});return c?s/c/5:0.5;}
-function calcC(){let s=0,c=0;getCQ().forEach((_,i)=>{if(ans.c[i]){s+=ans.c[i];c++;}});return c?s/c/5:0.5;}
+// ══ VALEURS & MOTIVATIONS ════════════════════════════════════════
+// Chaque réponse est reliée à une caractéristique du métier (0 à 1).
+// Une valeur notée 1 ne compte pas ; une valeur notée 5 compte le plus.
+const borne=x=>Math.max(0,Math.min(1,x));
+const contient=(secteur,mots)=>mots.some(k=>(secteur||'').toLowerCase().includes(k.toLowerCase()));
+const lettre=(m,...ls)=>Math.max(...ls.map(l=>[1,0.6,0.3][m.riasec.indexOf(l)]||0));
+const emploiStable=m=>m.stable===null?0.6:m.stable; // métiers surtout indépendants : valeur prudente
+const resistanceIA=m=>m.ia===null?0.5:1-m.ia/100;
+const risqueIA=m=>m.ia===null?null:m.ia<33?'Faible':m.ia<67?'Moyen':'Fort';
+const FIT={
+  salaire:m=>m.salaire?borne((m.salaire-1700)/3000):0.5,
+  emploi:m=>borne((emploiStable(m)-0.5)/0.45),
+  rythme:m=>contient(m.secteur,['Restauration','Agriculture','Conseil','Médias','Logistique','Entrepreneuriat'])||m.secteur==='Santé'?0.2
+    :contient(m.secteur,['Numérique','Data','RH','Éducation','Design','Finance'])?0.9:0.55,
+  independance:m=>contient(m.secteur,['Entrepreneuriat'])?1
+    :contient(m.secteur,['Agriculture','Artisanat','Design','Bien-être','Coaching','Arts','Architecture','Droit'])?0.8:0.3,
+  environnement:m=>contient(m.secteur,['Agriculture','Énergie','Environnement'])?1:contient(m.secteur,['Architecture','Industrie'])?0.4:0.1,
+  affinite:(m,riasec)=>rmatch(riasec,m.riasec)
+};
+const moyenne2=(a,b)=>(a+b)/2;
+const CRITERES={
+  // Valeurs
+  "Sécurité de l'emploi":FIT.emploi,
+  "Autonomie dans le travail":FIT.independance,"Autonomie":FIT.independance,
+  "Liberté / Indépendance":FIT.independance,"Liberté":FIT.independance,
+  "Expression créative":m=>lettre(m,'A'),
+  "Utilité sociale / impact":m=>lettre(m,'S'),"Utilité sociale":m=>lettre(m,'S'),
+  "Prestige et reconnaissance":m=>moyenne2(FIT.salaire(m),lettre(m,'E','I')),
+  "Stabilité professionnelle":m=>moyenne2(FIT.emploi(m),lettre(m,'C')),
+  "Innovation et nouveauté":m=>lettre(m,'I','A'),
+  "Équilibre vie pro / perso":FIT.rythme,"Équilibre vie pro/perso":FIT.rythme,"Horaires flexibles":FIT.rythme,
+  "Revenu élevé":FIT.salaire,"Revenu":FIT.salaire,
+  "Sens et mission":m=>Math.max(lettre(m,'S'),FIT.environnement(m)),"Sens":m=>Math.max(lettre(m,'S'),FIT.environnement(m)),
+  "Relations humaines fortes":m=>lettre(m,'S','E'),
+  "Développement personnel":FIT.affinite,
+  "Responsabilités importantes":m=>lettre(m,'E'),
+  "Travailler en équipe":m=>lettre(m,'S','E'),
+  "Impact environnemental positif":FIT.environnement,
+  "Stimulation intellectuelle":m=>lettre(m,'I'),
+  "Diversité des tâches":m=>lettre(m,'E','A'),
+  "Appartenance à une organisation":m=>moyenne2(1-FIT.independance(m),lettre(m,'C','S')),
+  // Motivations (orientation)
+  "Réussir mes études":m=>lettre(m,'I'),
+  "Contribuer à la société":m=>Math.max(lettre(m,'S'),FIT.environnement(m)),
+  "Gagner ma vie correctement":FIT.salaire,
+  "M'épanouir dans mon métier":FIT.affinite,
+  "Être reconnu·e":m=>moyenne2(FIT.salaire(m),lettre(m,'E','I')),
+  "Travailler dans un domaine qui me passionne":FIT.affinite,
+  "Avoir un emploi stable":FIT.emploi,
+  "Développer des compétences rares":m=>lettre(m,'I','R'),
+  "Créer quelque chose qui me ressemble":m=>lettre(m,'A'),
+  "Aider les autres":m=>lettre(m,'S'),
+  "Explorer de nouvelles idées":m=>lettre(m,'I','A'),
+  "Trouver un équilibre vie pro / perso":FIT.rythme
+};
+function calcValeurs(m,riasec){
+  let total=0,poids=0;
+  const ajoute=(label,note)=>{
+    const critere=CRITERES[label];
+    if(!critere||!note)return;
+    const p=(note-1)*(note-1);
+    total+=p*critere(m,riasec);poids+=p;
+  };
+  getVQ().forEach((label,i)=>ajoute(label,ans.v[i]));
+  if(mode==='orientation')getMQ().forEach((label,i)=>ajoute(label,ans.m[i]));
+  let score=poids?total/poids:0.5;
+  // En reconversion, les appétences entrepreneuriales décident du métier d'indépendant
+  if(m.secteur==='Entrepreneuriat')score=moyenne2(score,calcM());
+  return score;
+}
+// Moyenne des appétences entrepreneuriales (reconversion)
 function calcM(){let s=0,c=0;getMQ().forEach((_,i)=>{if(ans.m[i]){s+=ans.m[i];c++;}});return c?s/c/5:0.5;}
 
+// ══ CONTRAINTES ══════════════════════════════════════════════════
+// Un champ laissé vide ne pénalise rien.
+const GRANDES_VILLES=/paris|lyon|marseille|toulouse|bordeaux|lille|nantes|nice|strasbourg|rennes|montpellier|grenoble/i;
 function calcCon(){
-  const budget=parseFloat(gv('cb'))||0;
-  const energie=parseFloat(gv('ce'))||5;
-  const fam=gv('cf')||'faible';
-  const famS={aucune:1,faible:0.8,moderees:0.5,fortes:0.2}[fam]||0.5;
-  if(mode==='orientation'){
-    const dist=parseFloat(gv('cd'))||999;
-    return{budget,dist,energie,famS,global:(Math.min(budget/10000,1)+Math.min(dist/200,1)+energie/10+famS)/4};
-  }else{
-    const temps=parseFloat(gv('ct'))||20;
-    const durMax=parseFloat(gv('cdur'))||24;
-    const mob=gv('cm')||'regionale';
-    const mobS={nulle:0.2,regionale:0.5,nationale:0.8,totale:1}[mob]||0.5;
-    return{budget,temps,durMax,mob,obj:gv('co')||'salarie',risq:gv('cri')||'moyen',mobS,energieS:energie/10,famS,global:(Math.min(budget/15000,1)+Math.min(temps/40,1)+mobS+energie/10+famS)/5};
+  const nombre=id=>{const v=parseFloat(gv(id));return isNaN(v)||v<0?null:v;};
+  const energie=nombre('ce'),e=energie===null?null:borne(energie/10);
+  const famS={aucune:1,faible:0.8,moderees:0.5,fortes:0.2}[gv('cf')]||1;
+  return{
+    budget:nombre('cb'),dist:nombre('cd'),aide:gv('caf')||'aucune',reseau:gv('cr')||'faible',
+    temps:nombre('ct'),durMax:nombre('cdur'),mob:gv('cm')||'regionale',obj:gv('co')||'salarie',risq:gv('cri')||'faible',
+    energie,capacite:e===null?famS:moyenne2(e,famS),grandeVille:GRANDES_VILLES.test(gv('pl'))
+  };
+}
+const INTENSITE={'CPGE':1,'1re année de licence':1,'BUT':0.7,"Diplôme d'État":0.7,'BTS':0.6,'DN MADE':0.6,"École d'architecture":0.9,'Licence':0.4};
+// Durée réelle selon le temps disponible (référence : 30 h par semaine)
+function dureeReelle(f,con){return con.temps?Math.round(f.duree*Math.max(1,Math.min(3,30/con.temps))):f.duree;}
+function calcContraintes(f,con){
+  const orientation=mode==='orientation';
+  // Budget : la bourse exonère des frais d'inscription, l'aide familiale en couvre la moitié
+  const reste=orientation?{bourse:0,multiple:0,famille:0.5}[con.aide]??1:1;
+  const cout=f.cout*reste;
+  const sBudget=f.cout===null?(con.budget===null?1:0.7):con.budget===null||cout<=con.budget?1:borne(1-(cout-con.budget)/Math.max(con.budget,cout*0.5,1));
+  const intensite=orientation?(INTENSITE[f.niveau]||0.5):Math.min(1,f.duree/36);
+  const sCharge=1-Math.max(0,intensite-con.capacite);
+  let sLieu=1;
+  if(f.localisation==='Grandes villes'&&!con.grandeVille){
+    sLieu=orientation?(con.dist===null?1:borne(0.3+con.dist/150)):{nulle:0.4,regionale:0.8}[con.mob]||1;
   }
+  if(orientation)return sBudget*sCharge*sLieu;
+  const duree=dureeReelle(f,con);
+  const sDuree=con.durMax===null||duree<=con.durMax?1:borne(1-(duree-con.durMax)/Math.max(con.durMax*0.5,1));
+  return(sBudget*0.55+sDuree*0.45)*sCharge*sLieu;
+}
+const METIERS_PHYSIQUES=['Agriculture','Artisanat','BTP','Restauration','Logistique','Énergie'];
+function malusContraintesMetier(m,con){
+  const physique=contient(m.secteur,METIERS_PHYSIQUES)||m.secteur==='Santé';
+  const itinerant=contient(m.secteur,['Énergie','Agriculture'])||m.metier==='Commercial·e B2B';
+  const trop=m.duree_min_formation&&con.durMax!==null?Math.max(0,m.duree_min_formation-con.durMax):0;
+  const independant=m.secteur==='Entrepreneuriat';
+  return[
+    {condition:physique&&con.energie!==null,weight:0.15*progressif(con.energie,2,6)},
+    {condition:mode==='reconversion'&&itinerant&&con.mob==='nulle',weight:0.06},
+    {condition:trop>0,weight:0.40*Math.min(1,trop/48)},
+    {condition:independant&&con.obj==='salarie',weight:0.15},
+    {condition:independant&&con.risq==='faible',weight:0.08}
+  ];
 }
 
+// Affinité RIASEC, de 0 à 1 (0,5 = profil neutre). Les lettres du métier comptent
+// selon leur rang (6, 3, 2) ; les autres jouent en sens inverse. Pas d'effet de seuil.
 function rmatch(r,riasec){
   if(!r||!riasec)return 0;
-  const ls=riasec.toUpperCase().split('');
-  let s=0;
-  ls.forEach((l,i)=>{if(r[l]!==undefined)s+=r[l]*(ls.length-i)/ls.length;});
-  const base=Math.min(s/100,1);
-  const topLetter=Object.entries(r).sort((a,b)=>b[1]-a[1])[0][0];
-  const topScore=r[topLetter]||0;
-  if(topScore>50&&!ls.includes(topLetter))return base*0.20;
-  if(topScore>50&&ls.indexOf(topLetter)>=1)return base*(ls.indexOf(topLetter)===1?0.35:0.25);
-  return base;
+  const codes=riasec.toUpperCase().split('');
+  const poids=l=>{const rang=codes.indexOf(l);return rang<0?0:[6,3,2][rang];};
+  const lettres=['R','I','A','S','E','C'];
+  const moyenne=lettres.reduce((t,l)=>t+poids(l),0)/6;
+  const ecart=lettres.reduce((t,l)=>t+(poids(l)-moyenne)*(r[l]||0),0);
+  // 80 = amplitude possible d'une lettre (scores de 20 à 100)
+  const maximum=80*lettres.reduce((t,l)=>t+Math.max(0,poids(l)-moyenne),0);
+  return Math.max(0,Math.min(1,0.5+0.5*ecart/maximum));
 }
+// Malus progressif : 0 au-dessus de "haut", 1 en dessous de "bas"
+function progressif(valeur,bas,haut){return Math.max(0,Math.min(1,(haut-valeur)/(haut-bas)));}
 
 function applyMalusAdditive(baseScore,malusItems){
   let totalMalus=0;
@@ -952,22 +1126,48 @@ const COMP_SECTEUR_MAP={
   'Artisanat / Technique':['Artisanat / BTP','Énergie / Environnement'],
   'Logistique':['Logistique'],
   'Relation client':['Commerce','Coaching / Formation'],
+  'Langues étrangères':['Commerce','Médias / Communication'],
+  'Production / Fabrication':['Artisanat / BTP','Agriculture'],
   'Leadership':['IT / Management','Management','Conseil'],
   'Communication':['Médias / Communication','Commerce'],
-  'Esprit analytique':['Data / BI','IT / Numérique']
+  'Esprit analytique':['Data / BI','IT / Numérique','Finance'],
+  'Adaptabilité':['Commerce','Entrepreneuriat','IT / Management','Médias / Communication'],
+  'Résilience':['Santé','Social','Entrepreneuriat','Agriculture']
+};
+const COMP_SECTEUR_ORIENTATION={
+  'Mathématiques':['Numérique','Data','Finance','Industrie','Ingénierie','Économie','Architecture','Gestion','BTP'],
+  'Physique-Chimie':['Industrie','Ingénierie','Énergie','BTP','Santé','Architecture'],
+  'SVT / Biologie':['Santé','Biologie','Agriculture'],
+  'Histoire-Géographie':['Médias','Sciences humaines','Droit','Éducation','Tourisme','Culture'],
+  'Français / Lettres':['Médias','Droit','Éducation','Communication','Sciences humaines','Culture'],
+  'Langues vivantes':['Tourisme','Langues','Commerce','Médias','Conseil','Logistique'],
+  'Langues':['Tourisme','Langues','Commerce','Médias','Conseil','Logistique'],
+  'Sciences économiques':['Économie','Finance','Commerce','Conseil','Gestion','Management'],
+  'Arts / Musique':['Arts','Design','Architecture'],
+  'Informatique / Numérique':['Numérique','Data','Ingénierie','Design'],
+  'Informatique':['Numérique','Data','Ingénierie','Design'],
+  'Philosophie':['Droit','Sciences humaines','Santé mentale','Éducation'],
+  'Communication écrite':['Médias','Communication','Droit','RH','Conseil'],
+  'Communication orale':['Commerce','RH','Éducation','Conseil','Droit','Culture','Tourisme','Communication'],
+  'Communication':['Commerce','RH','Médias','Communication','Éducation','Conseil','Tourisme','Droit','Culture'],
+  'Travail en équipe':['Santé','Management','Social','BTP','Restauration','Industrie','Éducation'],
+  'Leadership':['Management','Conseil','RH','Commerce','Droit'],
+  'Organisation':['Management','Finance','Logistique','RH','Gestion','Droit','Santé'],
+  'Créativité':['Design','Arts','Architecture','Médias','Communication','Restauration'],
+  'Résolution de problèmes':['Numérique','Data','Industrie','Ingénierie','Conseil','Énergie','BTP','Santé'],
+  'Adaptabilité':['Commerce','Restauration','Tourisme','Médias','Management','Social'],
+  'Empathie':['Santé','Social','Éducation','RH','Sciences humaines'],
+  'Gestion du stress':['Santé','Restauration','Médias','Droit','Commerce','Finance']
 };
 
+// Moyenne des compétences utiles au secteur ; neutre (0,5) si rien n'est renseigné
 function calcCompSecteur(secteurCible){
-  const CQ=getCQ();
-  let total=0,count=0,relevant=0;
-  CQ.forEach((comp,i)=>{
-    const secteurs=COMP_SECTEUR_MAP[comp]||[];
-    const match=secteurs.some(s=>secteurCible&&secteurCible.toLowerCase().includes(s.toLowerCase()));
-    if(match){relevant++;const score=ans.c[i]||0;if(score>0){total+=score;count++;}}
+  const carte=mode==='orientation'?COMP_SECTEUR_ORIENTATION:COMP_SECTEUR_MAP;
+  let total=0,count=0;
+  getCQ().forEach((comp,i)=>{
+    if(ans.c[i]&&contient(secteurCible,carte[comp]||[])){total+=(ans.c[i]-1)/4;count++;}
   });
-  if(relevant===0)return 0.5;
-  if(count===0)return 0.35;
-  return total/(count*5);
+  return count?total/count:0.5;
 }
 
 function getNeuro(){
@@ -977,79 +1177,52 @@ function getNeuro(){
   return checked;
 }
 
+// Études totales après le bac quand la formation n'est qu'une première étape
+const ETUDES_TOTALES={'Médecin généraliste':'env. 10 ans','Psychologue':'5 ans','Juriste / Avocat·e':'5 à 7 ans','Professeur·e des écoles':'env. 5 ans','Ingénieur·e mécanique':'5 ans','Consultant·e en stratégie':'5 ans','Responsable RH':'env. 5 ans','Data Scientist':'5 ans','Architecte':'5 à 6 ans','Journaliste':'souvent 5 ans'};
+
 function compute(){
   if(!mode){toast('Choisissez une situation');goStep(0);return;}
   const nAns=Object.keys(ans.r).length,threshold=getRThreshold();
-  if(nAns<threshold){
-    if(!confirm(`⚠️ Seulement ${nAns}/${getRTotal()} affirmations RIASEC répondues.\nContinuer quand même ?`)){goStep(1);return;}
-  }
-  const neuro=getNeuro(),riasec=calcRIASEC(),vs=calcV(),cs=calcC(),ms=calcM(),con=calcCon();
-  const db=DB[mode],budget=con.budget||99999,durMax=con.durMax||999;
-  const mA=(document.getElementById('pme')&&document.getElementById('pme').value.trim())||'';
-  const sA=(document.getElementById('pse')&&document.getElementById('pse').value)||'';
+  if(nAns<threshold){toast('Répondez à au moins '+threshold+' affirmations RIASEC');goStep(1);return;}
+  const neuro=getNeuro(),riasec=calcRIASEC(),ms=calcM(),con=calcCon();
+  const db=DB[mode],budget=con.budget===null?99999:con.budget;
+  const wN=neuro.length>0?NEURO_WEIGHT:0;
+  const coupReseau={faible:0,moyen:0.15,fort:0.30}[con.reseau]||0;
 
-  const _mBruts=db.metiers.map(m=>{
-    const sR=rmatch(riasec,m.riasec);
-    const sCompSect=mode==='reconversion'?calcCompSecteur(m.secteur):cs;
-    const sCompFinal=mode==='reconversion'?(cs*0.40+sCompSect*0.60):cs;
-    const sI=m.taux_emploi,sIA=m.score_ia;
-    const sNeuro=(scoreNeuro(m.secteur,neuro)+1)/2;
-    const wN=neuro.length>0?NEURO_WEIGHT:0,wBase=1-wN;
-    const memeCode=mA&&m.code&&mA.toUpperCase().includes(m.code)?0.05:0;
-    const secteurBonus=sA&&m.secteur&&m.secteur.split('/').some(s=>sA.toLowerCase().includes(s.trim().toLowerCase()))?0.03:0;
-    const W=WEIGHTS_METIER[mode];
-    const rawFinal=(sR*W.riasec + sCompFinal*W.competence + sI*W.insertion + sIA*W.resistanceIA + vs*W.valeurs)*wBase + sNeuro*wN;
-    const malusItems=[
-      {condition:sR<0.20,weight:0.20},
-      {condition:sR>=0.20&&sR<0.35,weight:0.12},
-      {condition:m.req&&((riasec[m.req]||0)/100)<0.45,weight:0.18},
-      {condition:mode==='reconversion'&&sCompSect<0.25,weight:0.15},
-      {condition:mode==='reconversion'&&sCompSect>=0.25&&sCompSect<0.40,weight:0.08},
-      {condition:mode==='reconversion'&&m.duree_min_formation&&m.duree_min_formation>durMax+12,weight:0.08}
-    ];
-    const malused=applyMalusAdditive(rawFinal,malusItems);
-    const finalScore=mode==='reconversion'?Math.min(1,malused+memeCode+secteurBonus):malused;
-    return{...m,final:finalScore,sCompSect};
+  // ── Métiers : affinité, compétences, valeurs, insertion, résistance à l'IA, puis contraintes
+  const W=WEIGHTS_METIER[mode];
+  const metiers=db.metiers.map(m=>{
+    const sR=rmatch(riasec,m.riasec),sC=calcCompSecteur(m.secteur),sV=calcValeurs(m,riasec);
+    const sI=emploiStable(m)+(1-emploiStable(m))*coupReseau; // un réseau aide surtout là où l'emploi est rare
+    const brut=sR*W.riasec+sC*W.competence+sV*W.valeurs+sI*W.insertion+resistanceIA(m)*W.resistanceIA;
+    const sN=(scoreNeuro(m.secteur,neuro)+1)/2;
+    const final=applyMalusAdditive(brut*(1-wN)+sN*wN,[
+      {condition:true,weight:0.20*progressif(sR,0.10,0.50)},
+      {condition:m.req,weight:0.18*progressif(riasec[m.req]||0,30,60)},
+      {condition:mode==='reconversion',weight:0.12*progressif(sC,0,0.40)},
+      ...malusContraintesMetier(m,con)
+    ]);
+    return{...m,final,sR,sC,sV};
   }).sort((a,b)=>b.final-a.final);
 
-  let metiers=_mBruts.filter(m=>m.final>0.30);
-  if(metiers.length<7)metiers=_mBruts.slice(0,10);
-  const sansIA=metiers.filter(m=>m.risque_ia!=='Fort');
-  if(sansIA.length>=5)metiers=sansIA;
-
-  const _fBrutes=db.formations.map(f=>{
-    const sR=rmatch(riasec,f.riasec||'');
-    const sI=f.taux_insertion||0.5;
-    const sBudget=f.cout<=budget?1:Math.max(0,1-((f.cout-budget)/Math.max(budget,1)));
-    const dureeOk=f.duree<=durMax;
-    const sDur=mode==='reconversion'?(dureeOk?1:Math.max(0,1-((f.duree-durMax)/(durMax*0.5)))):1;
-    const sSel=mode==='orientation'?((1-f.selectivite)||0.5):1;
-    const sIA=f.score_ia;
-    const sNeuroF=(scoreNeuro(f.domaine||'',neuro)+1)/2;
-    const wNF=neuro.length>0?NEURO_WEIGHT:0,wBF=1-wNF;
-    const sCompSectF=mode==='reconversion'?calcCompSecteur(f.domaine||''):cs;
-    const WF=WEIGHTS_FORMATION[mode];
-    const raw=mode==='orientation'
-      ?(sR*WF.riasec + sI*WF.insertion + sBudget*WF.budget + sSel*WF.selectivite + sIA*WF.resistanceIA)
-      :(sR*WF.riasec + sI*WF.insertion + sBudget*WF.budget + sDur*WF.duree       + sIA*WF.resistanceIA);
-    const malusItemsF=[
-      {condition:sR<0.15,weight:0.20},
-      {condition:sR>=0.15&&sR<0.30,weight:0.12},
-      {condition:f.req&&((riasec[f.req]||0)/100)<0.45,weight:0.18},
-      {condition:mode==='reconversion'&&sCompSectF<0.25,weight:0.12},
-      {condition:mode==='reconversion'&&!dureeOk&&(f.duree-durMax)>12,weight:0.10}
-    ];
-    const final=applyMalusAdditive((raw*wBF+sNeuroF*wNF),malusItemsF);
-    return{...f,sR,final};
+  // ── Formations : mêmes critères, plus le score du métier visé
+  const WF=WEIGHTS_FORMATION[mode];
+  const formations=db.formations.map(f=>{
+    const sR=rmatch(riasec,f.riasec),sK=calcContraintes(f,con);
+    const brut=sR*WF.riasec+sK*WF.contraintes+(f.acces??0.5)*WF.acces; // accès non publié : valeur neutre
+    const sN=(scoreNeuro(f.domaine,neuro)+1)/2;
+    const propre=applyMalusAdditive(brut*(1-wN)+sN*wN,[
+      {condition:true,weight:0.20*progressif(sR,0.10,0.50)},
+      {condition:f.req,weight:0.18*progressif(riasec[f.req]||0,30,60)},
+      {condition:true,weight:0.12*progressif(calcCompSecteur(f.domaine),0,0.40)}
+    ]);
+    const cible=metiers.find(m=>m.metier===f.vise);
+    // Sans débouché unique, on prend la moyenne des métiers de la même famille RIASEC
+    const famille=metiers.filter(m=>m.riasec[0]===f.riasec[0]);
+    const debouche=cible?cible.final:famille.reduce((t,m)=>t+m.final,0)/famille.length;
+    const final=propre*(1-PART_METIER_CIBLE)+debouche*PART_METIER_CIBLE;
+    return{...f,final,cible,dureeReelle:mode==='reconversion'?dureeReelle(f,con):f.duree};
   }).sort((a,b)=>b.final-a.final);
-
-  const DOMAINES_MANUELS=['Agriculture','Artisanat / BTP','Énergie / Environnement'];
-  let formations=_fBrutes.filter(f=>f.final>0.25);
-  if(formations.length<5)formations=_fBrutes.slice(0,7);
-  if((riasec['R']||0)<50){
-    const sansM=formations.filter(f=>!DOMAINES_MANUELS.some(d=>f.domaine&&f.domaine.includes(d)));
-    if(sansM.length>=4)formations=sansM;
-  }
 
   let entrepreneuriat=[];
   if(mode==='reconversion'&&db.entrepreneuriat){
@@ -1075,20 +1248,25 @@ function compute(){
     }).sort((a,b)=>b.score-a.score);
   }
 
-  try{buildResults(riasec,metiers,formations,entrepreneuriat,con,vs,cs,budget);goStep(4);}
+  try{buildResults(riasec,metiers,formations,entrepreneuriat,con,neuro);goStep(4);}
   catch(err){console.error(err);document.getElementById('rescontent').innerHTML='<div class="card" style="text-align:center;padding:40px"><div style="font-size:40px">⚠️</div><div class="card-title">Erreur</div><div style="color:var(--text-muted);margin:12px 0">'+err.message+'</div></div>';goStep(4);}
 }
 
 function lvl(s){return s>=70?'fort':s>=40?'moyen':'faible';}
 function lvlL(s){return s>=70?'Fort':s>=40?'Moyen':'Faible';}
-function iaC(r){return r==='Faible'?'faible':r==='Moyen'?'moyen':'fort';}
-function iaL(r){return r==='Faible'?'🟢 Faible':r==='Moyen'?'🟡 Moyen':'🔴 Fort';}
+function iaC(r){return r===null?'moyen':r==='Faible'?'faible':r==='Moyen'?'moyen':'fort';}
+function iaL(r){return r===null?'Variable':r==='Faible'?'🟢 Faible':r==='Moyen'?'🟡 Moyen':'🔴 Fort';}
 function rk(i){if(i===0)return '<span class="rank-badge gold">🥇</span>';if(i===1)return '<span class="rank-badge silver">🥈</span>';if(i===2)return '<span class="rank-badge bronze">🥉</span>';return '<span class="rank-badge">'+(i+1)+'</span>';}
+function dureeTxt(f,isO){
+  if(isO)return f.duree+(f.duree>1?' ans':' an');
+  return f.duree+' mois'+(f.dureeReelle>f.duree?` <span style="color:var(--text-muted)">(≈ ${f.dureeReelle} à votre rythme)</span>`:'');
+}
+const fmtNet=m=>m.salaire?fmtE(m.salaire):'Variable';
 function fmtE(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
 
 const RLABELS={R:'Réaliste',I:'Investigateur',A:'Artistique',S:'Social',E:'Entreprenant',C:'Conventionnel'};
 
-function buildResults(riasec,metiers,formations,entrepreneuriat,con,vs,cs,budget){
+function buildResults(riasec,metiers,formations,entrepreneuriat,con,neuro){
   const isO=mode==='orientation';
   // Champs utilisateur : échappés avant toute injection HTML pour prévenir XSS
   const prenom=gv('pp')||'',nom=gv('pnom')||'',age=gv('pa');
@@ -1109,13 +1287,16 @@ function buildResults(riasec,metiers,formations,entrepreneuriat,con,vs,cs,budget
   if(mASafe)h+=` · Métier actuel : <strong>${mASafe}</strong>`;
   else if(sASafe)h+=` · Secteur : <strong>${sASafe}</strong>`;
   h+='</div></div></div>';
-  h+='<div class="results-note">📋 Ces résultats sont un point de départ. Un entretien avec un consultant humanise votre trajectoire.</div></div>';
+  h+='<div class="results-note">📋 Ces résultats sont un point de départ. Les salaires sont des moyennes nationales, tous âges confondus. Les coûts de formation sont indicatifs. Un entretien avec un consultant humanise votre trajectoire.</div>';
+  const notes=Object.values(riasec);
+  if(Math.max(...notes)-Math.min(...notes)<15)h+='<div class="alert info" style="margin:12px 0 0"><span class="alert-ico">🧭</span><div><strong>Profil équilibré</strong> — Vos six dimensions sont proches : aucune ne domine vraiment. Le classement repose donc surtout sur vos valeurs, vos compétences et vos contraintes. Le mode Complet peut aider à trancher.</div></div>';
+  h+='</div>';
 
   const tabs=isO
     ?[['synth','📊 Synthèse'],['metiers','💼 Métiers'],['formations','🎓 Formations'],['parcours','🗺️ Parcours'],['biais','⚠️ Anti-biais']]
     :[['synth','📊 Synthèse'],['metiers','💼 Métiers'],['formations','📚 Formations'],['parcours','🗺️ Parcours'],['entrepr','🚀 Entrepreneuriat'],['dispos','🏛️ Dispositifs'],['biais','⚠️ Anti-biais']];
-  h+='<div class="tabs">';
-  tabs.forEach((t,i)=>{h+=`<button class="tab ${i===0?'active':''}" onclick="switchTab('${t[0]}')" data-tab="${t[0]}">${t[1]}</button>`;});
+  h+='<div class="tabs" role="tablist">';
+  tabs.forEach((t,i)=>{h+=`<button role="tab" aria-selected="${i===0}" class="tab ${i===0?'active':''}" onclick="switchTab('${t[0]}')" data-tab="${t[0]}">${t[1]}</button>`;});
   h+='</div>';
 
   h+='<div class="tab-panel active" data-panel="synth">';
@@ -1127,88 +1308,79 @@ function buildResults(riasec,metiers,formations,entrepreneuriat,con,vs,cs,budget
 
   h+='<div class="card"><div class="card-title">Vos meilleures pistes</div><div class="card-subtitle">Les 3 premières recommandations.</div>';
   h+='<div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Top métiers</div><div class="rec-top">';
-  metiers.slice(0,2).forEach((m,i)=>{
+  metiers.slice(0,3).forEach((m,i)=>{
     h+=`<div class="rec-card ${i===0?'featured':''}">`;
     if(i===0)h+='<div class="rec-label">🥇 Match #1</div>';
-    h+=`<div class="rec-title">${m.metier}</div><div class="rec-meta">${m.secteur}${m.salaire?' · '+Math.round(m.salaire/1000)+'k€/an':''}</div>`;
+    h+=`<div class="rec-title">${m.metier}</div><div class="rec-meta">${m.secteur}${m.salaire?' · '+fmtE(m.salaire)+' net/mois':''}</div>`;
     h+=`<div class="rec-score">${Math.round(m.final*100)}%</div></div>`;
   });
   h+='</div><div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 8px">Top formations</div><div class="rec-top">';
-  formations.slice(0,2).forEach((f,i)=>{
+  formations.slice(0,3).forEach((f,i)=>{
     h+=`<div class="rec-card ${i===0?'featured':''}">`;
     if(i===0)h+='<div class="rec-label">🥇 Match #1</div>';
-    h+=`<div class="rec-title">${f.nom}</div><div class="rec-meta">${f.niveau||''}${f.duree?' · '+f.duree+(isO?' ans':' mois'):''}</div>`;
+    h+=`<div class="rec-title">${f.nom}</div><div class="rec-meta">${f.niveau||''}${' · '+dureeTxt(f,isO)}</div>`;
     h+=`<div class="rec-score">${Math.round(f.final*100)}%</div></div>`;
   });
   h+='</div></div>';
 
   h+='<div class="consultant-cta"><div class="consultant-title">🤝 Un consultant pour affiner ?</div><div class="consultant-desc">Ces résultats identifient des pistes. Un consultant les transforme en plan d\'action.</div><a href="https://wa.me/33617994627?text=Bonjour%2C%20j%27ai%20utilis%C3%A9%20CONSENSIOO%20et%20je%20souhaite%20un%20entretien%20avec%20un%20consultant." target="_blank" rel="noopener noreferrer" class="wa-btn">💬 Prendre rendez-vous</a></div></div>';
 
-  h+='<div class="tab-panel" data-panel="metiers"><div class="card"><div class="card-title">💼 Métiers compatibles</div><div class="card-subtitle">Classement selon RIASEC, valeurs, compétences et résistance à l\'IA.</div>';
-  h+='<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Métier</th><th>Secteur</th><th>Score</th><th>Salaire</th><th>IA</th></tr></thead><tbody>';
+  h+='<div class="tab-panel" data-panel="metiers"><div class="card"><div class="card-title">💼 Métiers compatibles</div><div class="card-subtitle">Classement selon votre RIASEC (40%), vos valeurs et compétences (35%), la stabilité de l\'emploi (15%) et l\'exposition à l\'IA (10%), ajusté à vos contraintes.</div>';
+  h+='<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Métier</th><th>Secteur</th><th>Score</th><th>Salaire net/mois</th><th>Emploi stable</th><th>Exposition IA</th></tr></thead><tbody>';
   metiers.slice(0,10).forEach((m,i)=>{
     const pct=Math.round(m.final*100);
     const nr=!isO&&m.note_reconversion?`<div style="font-size:10px;color:var(--warn);margin-top:4px">${m.note_reconversion}</div>`:'';
-    h+=`<tr><td>${rk(i)}</td><td style="font-weight:600">${m.metier}${nr}</td><td style="font-size:11.5px;color:var(--text-muted)">${m.secteur}</td>`;
+    h+=`<tr><td>${rk(i)}</td><td style="font-weight:600">${m.metier}<div class="why">Affinité ${Math.round(m.sR*100)} · Valeurs ${Math.round(m.sV*100)} · Compétences ${Math.round(m.sC*100)}</div>${nr}</td><td style="font-size:11.5px;color:var(--text-muted)">${m.secteur}</td>`;
     h+=`<td><strong style="font-family:var(--font-mono)">${pct}%</strong><span class="score-bar"><span class="score-fill" style="width:${pct}%"></span></span></td>`;
-    h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${m.salaire?Math.round(m.salaire/1000)+'k€':'—'}</td>`;
-    h+=`<td><span class="ia-badge ${iaC(m.risque_ia||'Faible')}">${iaL(m.risque_ia||'Faible')}</span></td></tr>`;
+    h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${fmtNet(m)}</td>`;
+    h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${m.stable===null?'Indépendant':Math.round(m.stable*100)+'%'}</td>`;
+    h+=`<td><span class="ia-badge ${iaC(risqueIA(m))}">${iaL(risqueIA(m))}</span></td></tr>`;
   });
   h+='</tbody></table></div></div></div>';
 
   h+='<div class="tab-panel" data-panel="formations"><div class="card"><div class="card-title">'+(isO?'🎓 Formations recommandées':'📚 Formations & VAE')+'</div>';
-  h+='<div class="card-subtitle">'+(isO?'Classement selon RIASEC, contraintes.':'L\'éligibilité CPF est affichée en information, pas comme critère éliminatoire.')+'</div>';
-  const cols=isO?['#','Formation','Niveau','Sélectivité','Score','Insertion','IA']:['#','Formation','Durée','Coût','CPF','Score','IA'];
+  h+='<div class="card-subtitle">'+(isO?'Classement selon votre RIASEC, vos contraintes, le taux d\'accès Parcoursup 2025 et le métier visé. n.c. : taux non renseigné.':'Classement selon votre RIASEC, votre budget, votre temps et le métier visé. Le CPF est affiché pour information.')+'</div>';
+  const cols=isO?['#','Formation','Niveau','Accès 2025','Score','Métier visé']:['#','Formation','Durée','Coût','CPF','Score','Métier visé'];
   h+='<div class="table-wrap"><table class="data-table"><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
   formations.slice(0,10).forEach((f,i)=>{
     const pct=Math.round(f.final*100);
     if(isO){
-      h+=`<tr><td>${rk(i)}</td><td style="font-weight:600">${f.nom}</td><td style="font-size:11.5px;color:var(--text-muted)">${f.niveau||'—'}</td>`;
-      h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${f.selectivite?Math.round(f.selectivite*100)+'%':'—'}</td>`;
+      h+=`<tr><td>${rk(i)}</td><td style="font-weight:600">${f.nom}${f.note?`<div style="font-size:10px;font-weight:400;color:var(--warn);margin-top:4px">${f.note}</div>`:''}</td><td style="font-size:11.5px;color:var(--text-muted)">${f.niveau||'—'}</td>`;
+      h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${f.acces==null?'n.c.':Math.round(f.acces*100)+'%'}</td>`;
       h+=`<td><strong style="font-family:var(--font-mono)">${pct}%</strong><span class="score-bar"><span class="score-fill" style="width:${pct}%"></span></span></td>`;
-      h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${f.taux_insertion?Math.round(f.taux_insertion*100)+'%':'—'}</td>`;
-      h+=`<td><span class="ia-badge ${iaC(f.risque_ia||'Faible')}">${iaL(f.risque_ia||'Faible')}</span></td></tr>`;
+      h+=`<td style="font-size:11.5px;color:var(--text-muted)">${f.vise||'Plusieurs débouchés'}</td></tr>`;
     }else{
-      const cpfD=f.cpf==='Non'?'<span style="color:var(--text-muted)">Non</span>':f.cpf==='Partiel'?'<span style="color:var(--warn)">Partiel</span>':'<span style="color:var(--success);font-weight:600">Oui ✓</span>';
-      h+=`<tr><td>${rk(i)}</td><td style="font-weight:600">${f.nom}</td>`;
-      h+=`<td style="font-size:11.5px;color:var(--text-muted)">${f.duree} mois</td>`;
-      h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${fmtE(f.cout)}</td>`;
+      const cpfD=f.cpf==='À vérifier'?'<span style="color:var(--text-muted)">À vérifier</span>':f.cpf==='Non'?'<span style="color:var(--text-muted)">Non</span>':f.cpf==='Partiel'?'<span style="color:var(--warn)">Partiel</span>':'<span style="color:var(--success);font-weight:600">Oui ✓</span>';
+      h+=`<tr><td>${rk(i)}</td><td style="font-weight:600">${f.nom}${f.note?`<div style="font-size:10px;font-weight:400;color:var(--warn);margin-top:4px">${f.note}</div>`:''}</td>`;
+      h+=`<td style="font-size:11.5px;color:var(--text-muted)">${dureeTxt(f,isO)}</td>`;
+      h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${f.cout===null?'Variable':fmtE(f.cout)}</td>`;
       h+=`<td style="font-size:11.5px">${cpfD}</td>`;
       h+=`<td><strong style="font-family:var(--font-mono)">${pct}%</strong></td>`;
-      h+=`<td><span class="ia-badge ${iaC(f.risque_ia||'Faible')}">${iaL(f.risque_ia||'Faible')}</span></td></tr>`;
+      h+=`<td style="font-size:11.5px;color:var(--text-muted)">${f.vise||'Plusieurs débouchés'}</td></tr>`;
     }
   });
   h+='</tbody></table></div></div></div>';
 
-  const FM_MAP={'Titre Pro Développeur·se Web':'Développeur·se web / mobile','Titre Pro Formateur·trice':'Coach / Formateur·trice','Formation Permaculture':'Agriculteur·trice bio','CAP Électricien·ne':'Technicien·ne énergies renouvelables','BTS Énergies Renouvelables':'Technicien·ne énergies renouvelables','CQP Infirmier·ière (VAE)':'Infirmier·ère','MBA Management et Stratégie':'Chef·fe de projet IT','Titre Pro Coach Professionnel':'Coach / Formateur·trice','Master Design UX':'Designer graphique / UX','BTS Manager Commercial (VAE)':'Commercial·e B2B','Formation Data Analyst':'Data Analyst','Certification PMP':'Chef·fe de projet IT','Licence Pro Management':'Responsable formation','Première année de médecine (voie unique 2027)':'Médecin généraliste','BUT Informatique':'Développeur·se web','BTS SIO (Services Informatiques)':'Développeur·se web','CPGE Scientifique':'Ingénieur·e mécanique','CPGE Économique (ECG)':'Consultant·e en stratégie','Licence Psychologie':'Psychologue','Licence Droit':'Juriste / Avocat·e','BTS Comptabilité Gestion':'Comptable','BTS Design Graphique / DNMADE':'Graphiste / Designer','BTS Communication':'Journaliste','Licence Sciences de la Vie':'Médecin généraliste','Licence Économie-Gestion':'Commercial·e'};
-  const scenes=[],usedM=new Set(),usedF=new Set();
-  for(const f of formations){
-    if(usedF.has(f.nom)||scenes.length>=3)continue;
-    const target=FM_MAP[f.nom];
-    if(target){
-      const mObj=metiers.find(m=>m.metier&&m.metier.toLowerCase().includes(target.toLowerCase().split('/')[0].trim().toLowerCase()));
-      const mT=mObj||{metier:target,salaire:null,risque_ia:'Faible'};
-      if(!usedM.has(mT.metier)){scenes.push({f,m:mT});usedM.add(mT.metier);usedF.add(f.nom);}
-    }
-  }
-  if(scenes.length<3){
-    for(const f of formations){
-      if(usedF.has(f.nom)||scenes.length>=3)continue;
-      const mM=metiers.find(m=>!usedM.has(m.metier)&&f.riasec&&m.riasec&&f.riasec.split('').some(l=>m.riasec.includes(l)));
-      if(mM){scenes.push({f,m:mM});usedM.add(mM.metier);usedF.add(f.nom);}
-    }
-  }
-  const scL=[['🥇 Optimal','Match formation ↔ métier'],['🥈 Alternatif','Autre voie compatible'],['🥉 Sécurisé','Accès rapide à l\'emploi']];
+  // Un scénario par métier, classé sur la moyenne formation + métier
+  const pistes=[];
+  formations.filter(f=>f.cible).map(f=>({f,m:f.cible,note:(f.final+f.cible.final)/2,tropLong:!isO&&con.durMax!==null&&f.dureeReelle>con.durMax})).sort((a,b)=>a.tropLong-b.tropLong||b.note-a.note)
+    .forEach(p=>{if(!pistes.some(x=>x.m.metier===p.m.metier))pistes.push(p);});
+  const scenes=pistes.slice(0,2);
+  // 3e scénario : l'emploi le plus stable parmi les pistes suivantes les plus proches du profil
+  const sur=pistes.slice(2,5).sort((a,b)=>a.tropLong-b.tropLong||emploiStable(b.m)-emploiStable(a.m))[0];
+  if(sur)scenes.push(sur);
+  const scL=[['🥇 Optimal','Meilleur accord formation + métier'],['🥈 Alternatif','Autre voie compatible'],['🥉 Sécurisé','Emploi le plus stable parmi vos pistes']];
   h+='<div class="tab-panel" data-panel="parcours"><div class="card"><div class="card-title">🗺️ 3 scénarios de parcours</div><div class="card-subtitle">Chaque scénario associe une formation à son métier cible.</div>';
-  h+='<div class="table-wrap"><table class="data-table"><thead><tr><th>Scénario</th><th>Formation</th><th>Métier</th><th>Durée</th><th>Coût</th><th>IA</th></tr></thead><tbody>';
+  h+='<div class="table-wrap"><table class="data-table"><thead><tr><th>Scénario</th><th>Formation</th><th>Métier</th><th>Durée</th><th>Coût</th><th>Exposition IA</th></tr></thead><tbody>';
   scenes.slice(0,3).forEach((sc,i)=>{
     const[lbl,sub]=scL[i];
-    const dur=isO?(sc.f.duree?sc.f.duree+' ans':'—'):(sc.f.duree?sc.f.duree+' mois':'—');
-    const cout=sc.f.cout?fmtE(sc.f.cout)+(isO?'/an':''):'—';
-    const rIA=sc.m.risque_ia||sc.f.risque_ia||'Faible';
+    const etudes=isO&&ETUDES_TOTALES[sc.m.metier];
+    const dur=dureeTxt(sc.f,isO)+(etudes?`<div style="font-size:10px;color:var(--warn);margin-top:4px">${etudes} d'études au total</div>`:'')+(sc.tropLong?`<div style="font-size:10px;color:var(--warn);margin-top:4px">Dépasse vos ${con.durMax} mois</div>`:'');
+    const cout=sc.f.cout===null?'Variable':sc.f.cout===0?'Gratuit (public)':fmtE(sc.f.cout)+(isO?'/an':'');
+    const rIA=risqueIA(sc.m);
     h+=`<tr><td><strong>${lbl}</strong><br><small style="color:var(--text-muted);font-size:10.5px">${sub}</small></td>`;
     h+=`<td style="font-weight:600">${sc.f.nom}</td>`;
-    h+=`<td>${sc.m.metier}${sc.m.salaire?` <span style="color:var(--text-muted);font-size:11px">(${Math.round(sc.m.salaire/1000)}k€)</span>`:''}</td>`;
+    h+=`<td>${sc.m.metier}${sc.m.salaire?` <span style="color:var(--text-muted);font-size:11px">(${fmtE(sc.m.salaire)} net/mois)</span>`:''}</td>`;
     h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${dur}</td>`;
     h+=`<td style="font-family:var(--font-mono);font-size:11.5px">${cout}</td>`;
     h+=`<td><span class="ia-badge ${iaC(rIA)}">${iaL(rIA)}</span></td></tr>`;
@@ -1234,21 +1406,23 @@ function buildResults(riasec,metiers,formations,entrepreneuriat,con,vs,cs,budget
   }
 
   h+='<div class="tab-panel" data-panel="biais"><div class="card"><div class="card-title">⚠️ Anti-biais & transparence</div><div class="card-subtitle">Détection automatique des biais pouvant fausser les recommandations.</div>';
-  const budgetS=con.budget||0,distS=parseFloat(gv('cd'))||999;
-  if(isO&&budgetS>0&&budgetS<5000)h+=`<div class="alert warn"><span class="alert-ico">⚠️</span><div><strong>Biais financier</strong> — Budget limité (${fmtE(budgetS)}/an). Explorez bourses et aides.</div></div>`;
-  else h+='<div class="alert ok"><span class="alert-ico">✅</span><div><strong>Budget</strong> — Contraintes correctement intégrées.</div></div>';
-  if(isO&&distS>0&&distS<50)h+=`<div class="alert warn"><span class="alert-ico">⚠️</span><div><strong>Biais territorial</strong> — Mobilité faible (${distS} km). Pensez au distanciel.</div></div>`;
+  const bloquees=con.budget===null?0:formations.filter(f=>f.cout!==null&&f.cout>con.budget).length;
+  if(con.budget===null)h+='<div class="alert info"><span class="alert-ico">ℹ️</span><div><strong>Budget</strong> — Non renseigné : aucune formation n\'est pénalisée pour son coût.</div></div>';
+  else if(bloquees)h+=`<div class="alert warn"><span class="alert-ico">⚠️</span><div><strong>Biais financier</strong> — ${bloquees} formation${bloquees>1?'s dépassent':' dépasse'} votre budget (${fmtE(con.budget)}) avant aides. Regardez les bourses et financements avant de les écarter.</div></div>`;
+  else h+='<div class="alert ok"><span class="alert-ico">✅</span><div><strong>Budget</strong> — Toutes les formations entrent dans votre budget.</div></div>';
+  if(isO&&con.dist!==null&&con.dist<50&&!con.grandeVille)h+=`<div class="alert warn"><span class="alert-ico">⚠️</span><div><strong>Biais territorial</strong> — Avec ${con.dist} km maximum, les formations des grandes villes perdent des points. Pensez aux internats et aux logements étudiants.</div></div>`;
+  if(neuro.length)h+='<div class="alert info"><span class="alert-ico">ℹ️</span><div><strong>Profil neuro-atypique</strong> — Il compte pour 10% du score, selon des tendances générales. Il ne dit rien de vos capacités : décochez-le pour comparer.</div></div>';
   h+='<div class="alert ok"><span class="alert-ico">✅</span><div><strong>Genre</strong> — Aucune pondération selon le genre.</div></div>';
-  h+='<div class="alert ok"><span class="alert-ico">✅</span><div><strong>Transparence des critères</strong> — Chaque score est calculé selon des pondérations publiques (RIASEC, insertion, résistance IA, contraintes). Aucun algorithme opaque.</div></div>';
+  h+='<div class="alert ok"><span class="alert-ico">✅</span><div><strong>Transparence des critères</strong> — Chaque métier affiche le détail de son score : affinité, valeurs, compétences. Toutes vos réponses comptent.</div></div>';
   if(!isO&&(mA||sA)){
     const t1=metiers[0];
     const memeS=t1&&sA&&t1.secteur.toLowerCase().includes(sA.toLowerCase());
     if(memeS)h+=`<div class="alert warn"><span class="alert-ico">⚠️</span><div><strong>Biais d'ancrage</strong> — Le métier #1 est dans votre secteur actuel (<strong>${sASafe}</strong>). Vérifiez l'appétence réelle.</div></div>`;
     else h+='<div class="alert ok"><span class="alert-ico">✅</span><div><strong>Ancrage</strong> — Le top sort de votre secteur actuel.</div></div>';
   }
-  h+='<div class="alert ok"><span class="alert-ico">✅</span><div><strong>Résistance IA</strong> — Score Oxford Martin / McKinsey / OCDE intégré (15-20%).</div></div>';
-  if(riasec['C']>=70)h+='<div class="alert warn"><span class="alert-ico">⚠️</span><div><strong>Profil C dominant</strong> — Les métiers conventionnels sont exposés à l\'IA d\'ici 2030.</div></div>';
-  h+='<div style="font-size:10.5px;color:var(--text-faint);margin-top:14px;line-height:1.6">📚 Sources : Oxford Martin / Frey & Osborne · OCDE · McKinsey Global Institute · France Stratégie / DARES</div>';
+  h+='<div class="alert ok"><span class="alert-ico">✅</span><div><strong>Exposition à l\'IA</strong> — Elle compte pour 10% du score. Un métier très exposé va changer, il ne disparaît pas forcément.</div></div>';
+  if(riasec['C']>=70)h+='<div class="alert warn"><span class="alert-ico">⚠️</span><div><strong>Profil C dominant</strong> — Les métiers administratifs et comptables sont parmi les plus exposés à l\'IA générative.</div></div>';
+  h+='<div style="font-size:10.5px;color:var(--text-faint);margin-top:14px;line-height:1.6">📚 Sources : exposition à l\'IA — LIFT / HEC Paris, indice par métier (avril 2026), licence CC BY 4.0. Salaires et emploi stable — Insee, base Tous salariés 2022, via LIFT. Taux d\'accès — ministère de l\'Enseignement supérieur, Parcoursup 2025, via ParcoursLib. Correspondances entre réponses et métiers, durées et coûts — Consensioo.</div>';
   h+='</div></div>';
 
   h+='<div class="nav-bar" style="margin-top:24px"><button class="btn btn-ghost" onclick="goStep(3)">← Modifier</button>';
@@ -1256,6 +1430,11 @@ function buildResults(riasec,metiers,formations,entrepreneuriat,con,vs,cs,budget
   h+='<button class="btn btn-primary" onclick="resetAll()">↺ Nouveau profil</button></div></div>';
 
   document.getElementById('rescontent').innerHTML=h;
+  // Sur mobile, chaque ligne de tableau devient une carte : on reporte le titre des colonnes
+  document.querySelectorAll('.data-table').forEach(t=>{
+    const titres=[...t.querySelectorAll('th')].map(x=>x.textContent);
+    t.querySelectorAll('tbody tr').forEach(l=>[...l.cells].forEach((c,i)=>{c.dataset.label=titres[i];if(i===(titres[0]==='#'?1:0))c.classList.add('principal');}));
+  });
 
   setTimeout(()=>{
     const vals=[riasec.R,riasec.I,riasec.A,riasec.S,riasec.E,riasec.C];
@@ -1264,12 +1443,12 @@ function buildResults(riasec,metiers,formations,entrepreneuriat,con,vs,cs,budget
     if(window.CHART_FAILED||typeof Chart==='undefined'){svgRadar(wrap,vals,180,130);return;}
     const ctx=document.getElementById('rc');if(!ctx)return;
     if(radarChart)radarChart.destroy();
-    radarChart=new Chart(ctx,{type:'radar',data:{labels:['Réaliste (R)','Investigateur (I)','Artistique (A)','Social (S)','Entreprenant (E)','Conventionnel (C)'],datasets:[{data:vals,backgroundColor:'rgba(79,70,229,0.12)',borderColor:'#4f46e5',borderWidth:2,pointBackgroundColor:'#4f46e5',pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{display:false},grid:{color:'rgba(100,116,139,.15)'},angleLines:{color:'rgba(100,116,139,.15)'},pointLabels:{color:'#4a5169',font:{size:11,weight:'600',family:'Inter'}}}}}});
+    radarChart=new Chart(ctx,{type:'radar',data:{labels:['Réaliste (R)','Investigateur (I)','Artistique (A)','Social (S)','Entreprenant (E)','Conventionnel (C)'],datasets:[{data:vals,backgroundColor:'rgba(79,70,229,0.12)',borderColor:'#4f46e5',borderWidth:2,pointBackgroundColor:'#4f46e5',pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{display:false},grid:{color:'rgba(100,116,139,.15)'},angleLines:{color:'rgba(100,116,139,.15)'},pointLabels:{color:getComputedStyle(document.documentElement).getPropertyValue('--text-soft'),font:{size:11,weight:'600',family:'Inter'}}}}}});
   },100);
 }
 
 function switchTab(key){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===key));
+  document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===key;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);});
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
   if(key==='synth'&&radarChart)radarChart.update();
 }
@@ -1291,7 +1470,7 @@ function resetAll(){
   document.getElementById('profile-card').style.display='none';
   document.getElementById('btn-next0').disabled=true;
   document.getElementById('live-radar').classList.remove('visible');
-  document.getElementById('rp').textContent='0 / 36 répondus';
+  document.getElementById('rp').textContent='0 / 18 répondus';
   document.getElementById('rpf').style.width='0%';
   document.getElementById('rescontent').innerHTML='';
   if(radarChart){radarChart.destroy();radarChart=null;}
@@ -1374,6 +1553,7 @@ function dismissRestore(){document.getElementById('restore-banner').classList.re
 function clearAndRestart(){dismissRestore();resetAll();}
 
 document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.step').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});});
   ['pp','pnom','pa','pn','ps','pl','pse','pme'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',saveState);});
   const cf=document.getElementById('confields');
   if(cf){cf.addEventListener('input',saveState);cf.addEventListener('change',saveState);}
